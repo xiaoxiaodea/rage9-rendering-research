@@ -1,0 +1,612 @@
+{
+  "dir01_geometry": [
+    {
+      "name": "meshlet_culling:CS_BatchCullMeshlets_Prev_445ed429_Wrapped",
+      "file": "dir01_geometry/meshlet_culling_CS_BatchCullMeshlets_Prev_445ed429_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 10616,
+      "insns": 2111,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 7
+    },
+    {
+      "name": "depth_pyramid:CS_InitDepthPyramid2x2_e4231698_Wrapped",
+      "file": "dir01_geometry/depth_pyramid_CS_InitDepthPyramid2x2_e4231698_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 496,
+      "insns": 91,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 7
+    },
+    {
+      "name": "depth_pyramid:CS_DepthPyramid4_e4231698_Wrapped",
+      "file": "dir01_geometry/depth_pyramid_CS_DepthPyramid4_e4231698_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 432,
+      "insns": 86,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 7
+    },
+    {
+      "name": "cable:MSTS_VS_PNTri_403d452f_Wrapped",
+      "file": "dir01_geometry/cable_MSTS_VS_PNTri_403d452f_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 3932,
+      "insns": 732,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 16
+    },
+    {
+      "name": "MST_DS_PNTri_Cascade_6356dad1_Wrapped",
+      "file": "dir01_geometry/MST_DS_PNTri_Cascade_6356dad1_Wrapped.asm",
+      "stage": "ms",
+      "wave": 64,
+      "code_size": 5684,
+      "insns": 1114,
+      "bad": 0,
+      "const_pool_bytes": 16,
+      "n_used": 15
+    }
+  ],
+  "dir02_gbuffer_lights": [
+    {
+      "name": "PS_DeferredTextured_1dd8bdf5_Wrapped",
+      "file": "dir02_gbuffer_lights/PS_DeferredTextured_1dd8bdf5_Wrapped.asm",
+      "stage": "ps",
+      "wave": 64,
+      "code_size": 732,
+      "insns": 125,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 3
+    },
+    {
+      "name": "PS_DeferredTextured_05defce3_Wrapped",
+      "file": "dir02_gbuffer_lights/PS_DeferredTextured_05defce3_Wrapped.asm",
+      "stage": "ps",
+      "wave": 64,
+      "code_size": 3612,
+      "insns": 594,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 17
+    },
+    {
+      "name": "deferred_tiled:CS_GenerateNormalConesFirstPass_f1fb957b_Wrapped",
+      "file": "dir02_gbuffer_lights/deferred_tiled_CS_GenerateNormalConesFirstPass_f1fb957b_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 2516,
+      "insns": 466,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 7
+    },
+    {
+      "name": "deferred_tiled:CS_DepthProcessing_59d77dff_Wrapped",
+      "file": "dir02_gbuffer_lights/deferred_tiled_CS_DepthProcessing_59d77dff_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 5204,
+      "insns": 901,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 17
+    },
+    {
+      "name": "tiled_lighting:CS_ClusterLightsWorldSpaceIntensityBased_07a2af12_Wrapped",
+      "file": "dir02_gbuffer_lights/tiled_lighting_CS_ClusterLightsWorldSpaceIntensityBased_07a2af12_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 11984,
+      "insns": 2305,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 6
+    }
+  ],
+  "dir03_smh_hair": [
+    {
+      "name": "smh_draw_64:CS_VisHair_969c6f85_Wrapped",
+      "file": "dir03_smh_hair/smh_draw_64_CS_VisHair_969c6f85_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 3108,
+      "insns": 580,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 9
+    },
+    {
+      "name": "PS_HairStrandVBuffer_8e7634e5_Wrapped",
+      "file": "dir03_smh_hair/PS_HairStrandVBuffer_8e7634e5_Wrapped.asm",
+      "stage": "ps",
+      "wave": 64,
+      "code_size": 376,
+      "insns": 69,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 3
+    },
+    {
+      "name": "hair_resolve:CS_ResolveToGBufferTiled_0_4de2e9e0_Wrapped",
+      "file": "dir03_smh_hair/hair_resolve_CS_ResolveToGBufferTiled_0_4de2e9e0_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 9000,
+      "insns": 1647,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 28
+    },
+    {
+      "name": "hair_resolve:CS_ResolveToGBufferTiled_7_4de2e9e0_Wrapped",
+      "file": "dir03_smh_hair/hair_resolve_CS_ResolveToGBufferTiled_7_4de2e9e0_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 13368,
+      "insns": 2466,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 34
+    },
+    {
+      "name": "smh_modify:CS_CalculateFireVolumes_a6f00f51_Wrapped",
+      "file": "dir03_smh_hair/smh_modify_CS_CalculateFireVolumes_a6f00f51_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 3356,
+      "insns": 648,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 14
+    },
+    {
+      "name": "smh_modify:CS_ProjDecalCut_6f35e8e0_Wrapped",
+      "file": "dir03_smh_hair/smh_modify_CS_ProjDecalCut_6f35e8e0_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 5596,
+      "insns": 1011,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 9
+    }
+  ],
+  "dir04_inline_rt": [
+    {
+      "name": "deferred_tiled:CS_LaserLightShadowRaytracing_c3ab3042_Wrapped",
+      "file": "dir04_inline_rt/deferred_tiled_CS_LaserLightShadowRaytracing_c3ab3042_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 3308,
+      "insns": 640,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 4
+    },
+    {
+      "name": "sr_tracing:CS_RaytraceVBuffer_RayBinning_ShaderBinning_Mixed_ca043b62_Wrapped",
+      "file": "dir04_inline_rt/sr_tracing_CS_RaytraceVBuffer_RayBinning_ShaderBinning_Mixed_ca043b62_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 25684,
+      "insns": 5016,
+      "bad": 0,
+      "const_pool_bytes": 4608,
+      "n_used": 34
+    },
+    {
+      "name": "spec:CS_RaytracingResolve_f21e9178_Wrapped",
+      "file": "dir04_inline_rt/spec_CS_RaytracingResolve_f21e9178_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 11168,
+      "insns": 2090,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 28
+    },
+    {
+      "name": "rtdirectionalshadows:CS_RTShadowTrace32TemporalHQ_OneOver8RPP_0c84ea88_Wrapped",
+      "file": "dir04_inline_rt/rtdirectionalshadows_CS_RTShadowTrace32TemporalHQ_OneOver8RPP_0c84ea88_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 78196,
+      "insns": 14341,
+      "bad": 0,
+      "const_pool_bytes": 64,
+      "n_used": 41
+    },
+    {
+      "name": "rtdirectionalshadows:CS_DenoiseSpatialSeparableX_0e2554f4_Wrapped",
+      "file": "dir04_inline_rt/rtdirectionalshadows_CS_DenoiseSpatialSeparableX_0e2554f4_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 1320,
+      "insns": 238,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 8
+    },
+    {
+      "name": "bvh_skinning:CSComputeSkinningDefault_1c34db0a_Wrapped",
+      "file": "dir04_inline_rt/bvh_skinning_CSComputeSkinningDefault_1c34db0a_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 7256,
+      "insns": 1413,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 6
+    },
+    {
+      "name": "bvh_skinning_smh:CSGenerateHairIB_6b167b2c_Wrapped",
+      "file": "dir04_inline_rt/bvh_skinning_smh_CSGenerateHairIB_6b167b2c_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 504,
+      "insns": 95,
+      "bad": 0,
+      "const_pool_bytes": 24,
+      "n_used": 3
+    }
+  ],
+  "dir05_hybrid_gi": [
+    {
+      "name": "indirect_diffuse_lighting:CS_DeferredGather_Shared_Wave32_93b27ba0_Wrapped",
+      "file": "dir05_hybrid_gi/indirect_diffuse_lighting_CS_DeferredGather_Shared_Wave32_93b27ba0_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 8072,
+      "insns": 1565,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 11
+    },
+    {
+      "name": "indirect_diffuse_lighting:CS_ScreenProbes_TemporalResolve_ReflectiveCaustics_a911b49c_Wrapped",
+      "file": "dir05_hybrid_gi/indirect_diffuse_lighting_CS_ScreenProbes_TemporalResolve_ReflectiveCaustics_a911b49c_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 7652,
+      "insns": 1414,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 40
+    },
+    {
+      "name": "indirect_light_probes:CS_IrradianceCache_InsideGeometryCheck_84728ffd_Wrapped",
+      "file": "dir05_hybrid_gi/indirect_light_probes_CS_IrradianceCache_InsideGeometryCheck_84728ffd_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 404,
+      "insns": 72,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 8
+    },
+    {
+      "name": "indirect_light_probes:CS_IrradianceCache_PropagateProbeShadingSignal_fb055c42_Wrapped",
+      "file": "dir05_hybrid_gi/indirect_light_probes_CS_IrradianceCache_PropagateProbeShadingSignal_fb055c42_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 368,
+      "insns": 75,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 3
+    },
+    {
+      "name": "indirect_diffuse_lighting:CS_FinalGather_0_0_0_0_a1d0fa7d_Wrapped",
+      "file": "dir05_hybrid_gi/indirect_diffuse_lighting_CS_FinalGather_0_0_0_0_a1d0fa7d_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 9236,
+      "insns": 1624,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 31
+    },
+    {
+      "name": "indirect_diffuse_lighting:CS_FinalGather_1_1_1_1_a1d0fa7d_Wrapped",
+      "file": "dir05_hybrid_gi/indirect_diffuse_lighting_CS_FinalGather_1_1_1_1_a1d0fa7d_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 15116,
+      "insns": 2808,
+      "bad": 0,
+      "const_pool_bytes": 32,
+      "n_used": 44
+    }
+  ],
+  "dir06_pbr_sss_face": [
+    {
+      "name": "TL_PS_NoDir_PBR_MATERIAL_DIFFRACTION_42ad1e50_Wrapped",
+      "file": "dir06_pbr_sss_face/TL_PS_NoDir_PBR_MATERIAL_DIFFRACTION_42ad1e50_Wrapped.asm",
+      "stage": "ps",
+      "wave": 32,
+      "code_size": 20760,
+      "insns": 3806,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 53
+    },
+    {
+      "name": "TL_PS_NoDir_PBR_MATERIAL_IRIDESCENCE_42ad1e50_Wrapped",
+      "file": "dir06_pbr_sss_face/TL_PS_NoDir_PBR_MATERIAL_IRIDESCENCE_42ad1e50_Wrapped.asm",
+      "stage": "ps",
+      "wave": 32,
+      "code_size": 19296,
+      "insns": 3522,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 54
+    },
+    {
+      "name": "TL_PS_NoDir_PBR_MATERIAL_RETROREFLECTION_42ad1e50_Wrapped",
+      "file": "dir06_pbr_sss_face/TL_PS_NoDir_PBR_MATERIAL_RETROREFLECTION_42ad1e50_Wrapped.asm",
+      "stage": "ps",
+      "wave": 32,
+      "code_size": 18952,
+      "insns": 3485,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 52
+    },
+    {
+      "name": "TL_PS_NoDir_PBR_MATERIAL_DIFFRACTION_GLOBAL_GLINTS_27310b67_Wrapped",
+      "file": "dir06_pbr_sss_face/TL_PS_NoDir_PBR_MATERIAL_DIFFRACTION_GLOBAL_GLINTS_27310b67_Wrapped.asm",
+      "stage": "ps",
+      "wave": 32,
+      "code_size": 31692,
+      "insns": 5765,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 55
+    },
+    {
+      "name": "subsurfacescatter:CS_SSSResolveVarianceReduction_ae6aa4fe_Wrapped",
+      "file": "dir06_pbr_sss_face/subsurfacescatter_CS_SSSResolveVarianceReduction_ae6aa4fe_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 6676,
+      "insns": 1312,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 26
+    },
+    {
+      "name": "ped_standard_head_cs:CS_ComputeStickyLips_18b9c0dc_Wrapped",
+      "file": "dir06_pbr_sss_face/ped_standard_head_cs_CS_ComputeStickyLips_18b9c0dc_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 2760,
+      "insns": 484,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 5
+    }
+  ],
+  "dir07_decals_defrag": [
+    {
+      "name": "vfx_proj_decal_vbuffer:CS_ProjDecalResolve_Scalarized_466256e5_Wrapped",
+      "file": "dir07_decals_defrag/vfx_proj_decal_vbuffer_CS_ProjDecalResolve_Scalarized_466256e5_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 13120,
+      "insns": 2529,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 23
+    },
+    {
+      "name": "vfx_proj_decal_vbuffer:CS_ProjDecalResolve_Vectorized_466256e5_Wrapped",
+      "file": "dir07_decals_defrag/vfx_proj_decal_vbuffer_CS_ProjDecalResolve_Vectorized_466256e5_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 13152,
+      "insns": 2540,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 23
+    },
+    {
+      "name": "vfx_triangleClip:CS_DefragHeap_DefragPrepass_41a47230_Wrapped",
+      "file": "dir07_decals_defrag/vfx_triangleClip_CS_DefragHeap_DefragPrepass_41a47230_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 516,
+      "insns": 106,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 5
+    },
+    {
+      "name": "vfx_triangleClip:CS_DefragHeap_ProcessFreeRequests_e72cb06f_Wrapped",
+      "file": "dir07_decals_defrag/vfx_triangleClip_CS_DefragHeap_ProcessFreeRequests_e72cb06f_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 1660,
+      "insns": 313,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 3
+    },
+    {
+      "name": "vfx_triangleClip:CS_DefragHeap_ComputeRelocations_9e6def81_Wrapped",
+      "file": "dir07_decals_defrag/vfx_triangleClip_CS_DefragHeap_ComputeRelocations_9e6def81_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 2708,
+      "insns": 565,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 4
+    },
+    {
+      "name": "vfx_triangleClip:CS_DefragHeap_Defrag_8607a609_Wrapped",
+      "file": "dir07_decals_defrag/vfx_triangleClip_CS_DefragHeap_Defrag_8607a609_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 1448,
+      "insns": 307,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 6
+    },
+    {
+      "name": "vfx_triangleClip:CS_DefragHeap_RelocateAllocations_8e9fa4c4_Wrapped",
+      "file": "dir07_decals_defrag/vfx_triangleClip_CS_DefragHeap_RelocateAllocations_8e9fa4c4_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 740,
+      "insns": 153,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 5
+    }
+  ],
+  "dir08_water_atmo_postfx": [
+    {
+      "name": "RiverSimPacket:CS_WaterTextureCodecGPU_CompressAndExtendActivityHorizontally_39035791_Wrapped",
+      "file": "dir08_water_atmo_postfx/RiverSimPacket_CS_WaterTextureCodecGPU_CompressAndExtendActivityHorizontally_39035791_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 944,
+      "insns": 167,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 3
+    },
+    {
+      "name": "RiverSimPacket:CS_WaterTextureCodecGPU_FillBuckets_cebcf168_Wrapped",
+      "file": "dir08_water_atmo_postfx/RiverSimPacket_CS_WaterTextureCodecGPU_FillBuckets_cebcf168_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 308,
+      "insns": 59,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 3
+    },
+    {
+      "name": "RiverSimPacket:CS_SparseTexture_Decompress_Float4_Red_8cc31aca_Wrapped",
+      "file": "dir08_water_atmo_postfx/RiverSimPacket_CS_SparseTexture_Decompress_Float4_Red_8cc31aca_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 292,
+      "insns": 58,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 3
+    },
+    {
+      "name": "RiverSimPacket:CS_HighDetailDeltas_UnpackPatchCubics_5f4272c4_Wrapped",
+      "file": "dir08_water_atmo_postfx/RiverSimPacket_CS_HighDetailDeltas_UnpackPatchCubics_5f4272c4_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 452,
+      "insns": 87,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 6
+    },
+    {
+      "name": "water_underwater_mask:CS_NearPlane_e90a4734_Wrapped",
+      "file": "dir08_water_atmo_postfx/water_underwater_mask_CS_NearPlane_e90a4734_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 512,
+      "insns": 90,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 4
+    },
+    {
+      "name": "water_underwater_mask:CS_ClassifyTiles_ea3c29aa_Wrapped",
+      "file": "dir08_water_atmo_postfx/water_underwater_mask_CS_ClassifyTiles_ea3c29aa_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 1520,
+      "insns": 290,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 5
+    },
+    {
+      "name": "water_underwater_mask:CS_NearPlaneTileClassification_16496727_Wrapped",
+      "file": "dir08_water_atmo_postfx/water_underwater_mask_CS_NearPlaneTileClassification_16496727_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 560,
+      "insns": 99,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 5
+    },
+    {
+      "name": "scattering_transmittance_system:CS_GenerateLightImportanceSampleVolume_fa145260_Wrapped",
+      "file": "dir08_water_atmo_postfx/scattering_transmittance_system_CS_GenerateLightImportanceSampleVolume_fa145260_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 2092,
+      "insns": 381,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 10
+    },
+    {
+      "name": "vfx_lightningStrike:CS_Lightning_PointSelection_404c97e4_Wrapped",
+      "file": "dir08_water_atmo_postfx/vfx_lightningStrike_CS_Lightning_PointSelection_404c97e4_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 992,
+      "insns": 193,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 3
+    },
+    {
+      "name": "TAA2:CS_TAA2_Resolve_dcad0c81_Wrapped",
+      "file": "dir08_water_atmo_postfx/TAA2_CS_TAA2_Resolve_dcad0c81_Wrapped.asm",
+      "stage": "cs",
+      "wave": 32,
+      "code_size": 7296,
+      "insns": 1252,
+      "bad": 0,
+      "const_pool_bytes": 72,
+      "n_used": 28
+    },
+    {
+      "name": "BilateralGrid:CS_ComputeLuminanceBilateralGrid_fd055897_Wrapped",
+      "file": "dir08_water_atmo_postfx/BilateralGrid_CS_ComputeLuminanceBilateralGrid_fd055897_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 2660,
+      "insns": 463,
+      "bad": 0,
+      "const_pool_bytes": 0,
+      "n_used": 7
+    },
+    {
+      "name": "postfx_aces:CS_BakeACESWithGamutCompressLUT_PQShaper_f65c9ea6_Wrapped",
+      "file": "dir08_water_atmo_postfx/postfx_aces_CS_BakeACESWithGamutCompressLUT_PQShaper_f65c9ea6_Wrapped.asm",
+      "stage": "cs",
+      "wave": 64,
+      "code_size": 12912,
+      "insns": 2294,
+      "bad": 0,
+      "const_pool_bytes": 48,
+      "n_used": 3
+    }
+  ]
+}
