@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 11 · RAGE 9 双轨 GPU 深度学习架构：面部张量引擎与 FSR4_Int8</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">左：引擎原生 FP16 张量图驱动实时表情；右：FidelityFX 4.1.1 用 INT8 点积跑神经网络超分</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="46" y="108" width="228" height="24" rx="12.0" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="160.0" y="123.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#7C3AED" text-anchor="middle">引擎自研 · compute_graph_ops</text>
+<rect x="52" y="152" width="74" height="74" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="89" y="193" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#2563EB" text-anchor="middle">Tile A</text>
+<text x="140" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="18" font-weight="700" fill="#334155" text-anchor="middle">×</text>
+<rect x="156" y="152" width="74" height="74" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+<text x="193" y="193" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#0D9488" text-anchor="middle">Tile B</text>
+<text x="244" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="18" font-weight="700" fill="#334155" text-anchor="middle">=</text>
+<rect x="260" y="152" width="82" height="74" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" filter="url(#sh)"/>
+<text x="301" y="184" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11.5" font-weight="700" fill="#7C3AED" text-anchor="middle">C += A·B</text>
+<text x="301" y="206" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">64×64 FP16</text>
+<line x1="344.0" y1="189.0" x2="362.8" y2="189.0" stroke="#7C3AED" stroke-width="2.0"/><polygon points="368.0,189.0 360.5,192.6 360.5,185.4" fill="#7C3AED"/>
+<rect x="370" y="152" width="86" height="74" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+<polyline points="380.0,208.8 382.8,209.0 385.5,209.3 388.2,209.6 391.0,209.9 393.8,210.3 396.5,210.6 399.2,210.9 402.0,211.1 404.8,211.0 407.5,210.5 410.2,209.5 413.0,208.0 415.8,205.9 418.5,203.2 421.2,200.0 424.0,196.4 426.8,192.6 429.5,188.6 432.2,184.6 435.0,180.6 437.8,176.6 440.5,172.6 443.2,168.7 446.0,164.8" fill="none" stroke="#D97706" stroke-width="2.5"/>
+<text x="413" y="170" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#D97706" text-anchor="middle">SiLU</text>
+<line x1="250.0" y1="228.0" x2="250.0" y2="260.1" stroke="#7C3AED" stroke-width="2.2"/><polygon points="250.0,266.0 245.9,257.5 254.1,257.5" fill="#7C3AED"/>
+<rect x="52" y="268" width="404" height="78" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6" filter="url(#sh)"/>
+<text x="254" y="294" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">面部 HSS 表情提取 + O(1) 动态法线 + 皱纹应变</text>
+<rect x="72" y="308" width="114" height="24" rx="12.0" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="129.0" y="323.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">16 B 张量池</text>
+<rect x="196" y="308" width="116" height="24" rx="12.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="254.0" y="323.78" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">双发 pk_fma_f16</text>
+<rect x="322" y="308" width="114" height="24" rx="12.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="379.0" y="323.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">U8 量化 / Top-K</text>
+<text x="254" y="384" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="600" fill="#64748B" text-anchor="middle">65 个原生张量算子 · 直接跑在 RDNA2 FP16 单元</text>
+<rect x="488" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="506" y="108" width="250" height="24" rx="12.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="631.0" y="123.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#D97706" text-anchor="middle">AMD FidelityFX 4.1.1 · FSR4_Int8</text>
+<text x="710" y="152" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">v_dot4_i32_i8（单周期 4 路 INT8 乘加）</text>
+<rect x="534" y="166" width="38" height="28" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="553" y="184" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">a0</text>
+<rect x="576" y="166" width="38" height="28" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="595" y="184" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">a1</text>
+<rect x="618" y="166" width="38" height="28" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="637" y="184" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">a2</text>
+<rect x="660" y="166" width="38" height="28" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="679" y="184" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">a3</text>
+<rect x="534" y="206" width="38" height="28" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="553" y="224" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#D97706" text-anchor="middle">b2</text>
+<rect x="576" y="206" width="38" height="28" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="595" y="224" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#D97706" text-anchor="middle">b3</text>
+<rect x="618" y="206" width="38" height="28" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="637" y="224" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">b0</text>
+<rect x="660" y="206" width="38" height="28" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="679" y="224" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">b1</text>
+<line x1="704.0" y1="200.0" x2="734.0" y2="200.0" stroke="#D97706" stroke-width="2.2"/><polygon points="740.0,200.0 731.5,204.1 731.5,195.9" fill="#D97706"/>
+<rect x="742" y="166" width="166" height="68" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<text x="825" y="194" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="700" fill="#D97706" text-anchor="middle">Σ(aᵢ · bᵢ) + acc</text>
+<text x="825" y="218" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">零周期高低半字交换</text>
+<line x1="710.0" y1="238.0" x2="710.0" y2="264.1" stroke="#D97706" stroke-width="2.2"/><polygon points="710.0,270.0 705.9,261.5 714.1,261.5" fill="#D97706"/>
+<rect x="512" y="272" width="106" height="70" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="565" y="302" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">低分画面</text>
+<text x="565" y="322" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#64748B" text-anchor="middle">+ 速度/深度</text>
+<line x1="620.0" y1="307.0" x2="642.4" y2="307.0" stroke="#D97706" stroke-width="2.0"/><polygon points="648.0,307.0 640.0,310.8 640.0,303.2" fill="#D97706"/>
+<rect x="650" y="272" width="132" height="70" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<text x="716" y="300" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#D97706" text-anchor="middle">7 个神经 Pass</text>
+<text x="716" y="320" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#0F172A" text-anchor="middle">27,271× INT8 点积</text>
+<line x1="784.0" y1="307.0" x2="806.4" y2="307.0" stroke="#16A34A" stroke-width="2.0"/><polygon points="812.0,307.0 804.0,310.8 804.0,303.2" fill="#16A34A"/>
+<rect x="814" y="272" width="94" height="70" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6" filter="url(#sh)"/>
+<text x="861" y="302" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#16A34A" text-anchor="middle">4K 输出</text>
+<text x="861" y="322" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="600" fill="#16A34A" text-anchor="middle">误差 &lt;6e-8</text>
+<text x="710" y="384" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="600" fill="#64748B" text-anchor="middle">29 枚 FSPX 核 · 优先 Slot 67 ACO 路径加载</text>
+</svg>

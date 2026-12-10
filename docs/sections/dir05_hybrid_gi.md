@@ -314,7 +314,7 @@ void CS_DeferredGather_Shared_Wave32(uint3 groupId : SV_GroupID, uint3 gtid : SV
         float rayBias = g_RayBiasTex_t374.Load(int3(pix, 0)).x;  // [0x023c]
         float3 rayOrig = surfacePos + rayBias * rayDir;          // [0x02d4..0x02e4]
 
-        // [0x02e8..0x04a4] 查找最精细一级辐照度缓存级联并确定截断距离 tMax
+        // [0x02ec..0x04a4] 查找最精细一级辐照度缓存级联并确定截断距离 tMax
         uint cascade = 0u;
         float3 cUVW = 0.0f;
         for (uint c = 0u; ; ++c) {

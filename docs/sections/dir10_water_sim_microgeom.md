@@ -269,7 +269,7 @@ if (hL > 0.0f && hR < 0.0f) {        // [0x02a8..0x02b4] 右干床（注: hR>=0 
 } else {
     float sq_hR = sqrt(hR);
     float cR    = 3.1304953f * sq_hR;
-    if (hL < 0.0f && hR > 0.0f) {    // [0x02dc..0x02f0] 左干床
+    if (hL < 0.0f && hR > 0.0f) {    // [0x02e0..0x02f0] 左干床
         sL = uR - 6.2609906f * sq_hR;
         sR = uR + cR;
     } else if (!(hL < 0.0f && hR < 0.0f)) { // [0x030c..0x0370] 双湿床: Einfeldt / Roe 平均波速
@@ -1329,4 +1329,4 @@ void EmitWaterSurfacePrimitive(float3 A, float3 B, float3 C, float baseZ) {
 | `water_micro_geom` | `stitchMask8 = (dU<<6)\|(dD<<4)\|(dR<<2)\|dL`, 64-bit Patch `(x<<16\|y, lod<<26\|stitch<<14\|bodyId)` | 4 边 x 2-bit 跨级 LOD 缝合掩码与 Wave64 DPP 归约/前缀和发射 | `GenerateWaterPatches:0x18b0..0x1d18` |
 | `water_micro_geom` | 28B cpool `{1,1,0,0,1,1,0}`; 3-tap 双二次滤波 (`0.9267767, -1.707107, 0.8535534, 2.207107`) | 海洋-内陆四向过渡权重；3 次 `gather4` 对角省略双二次浅水 Clipmap 滤波 | `SurfacePrimitives:0x0810..0x0900`, `0x18f4..0x1b68` |
 | `water_micro_geom` | Hex-Tiling (`sqrt(3)/15, -1/15, 2/15`, `0xc083c5`, `0x3c6ef35f`, `bary^38.5 / bary^71`, `0x33800000`=$2^{-24}$) | 4 组六边形平铺纹理轰炸消除海浪平铺重复，权重 $\le 0.01$ 动态跳过 | `SurfacePrimitives:0x51a0..0x6470` |
-| `water_micro_geom` | 世界海洋边界 `|x+4096|/15360`, `|y|/17408`; 44B 图元 (`0xbc00=-1.0h`) + `+300.0f` 原子 Z 包围盒 | 30.72 km x 34.82 km 海洋范围；2.5D 世界平面 + 3 XY 半空间边方程图元与保序原子 Z 边界 | `SurfacePrimitives:0x7120..0x7198`, `0x7a8c..0x7ed4` |
+| `water_micro_geom` | 世界海洋边界 `\|x+4096\|/15360`, `\|y\|/17408`; 44B 图元 (`0xbc00=-1.0h`) + `+300.0f` 原子 Z 包围盒 | 30.72 km x 34.82 km 海洋范围；2.5D 世界平面 + 3 XY 半空间边方程图元与保序原子 Z 边界 | `SurfacePrimitives:0x7120..0x7198`, `0x7a8c..0x7ed4` |

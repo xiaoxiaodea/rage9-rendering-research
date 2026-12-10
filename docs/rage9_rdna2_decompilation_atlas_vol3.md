@@ -1,6 +1,8 @@
 # GTA VI（RAGE 9）全盲区扩展与主机暗物质逐条 RDNA2 反编译图谱（卷三）
 
-> [!IMPORTANT] **卷三配套说明**：本卷续编 Part IX – Part XVI（78 枚新零售着色器 / 120,499 指令 / 0 坏字 + Xbox 主机底层暗物质全栈闭环），与卷一 [rage9_rendering_pipeline_report.md](./rage9_rendering_pipeline_report.md) 及卷二 [rage9_rdna2_decompilation_atlas.md](./rage9_rdna2_decompilation_atlas.md) 合体构成全引擎 132 核 / 197,156 指令完整研究档案。
+> [!IMPORTANT]
+> **卷三配套说明**：本卷续编 Part IX – Part XVI（78 枚新零售着色器 / 120,499 指令 / 0 坏字 + Xbox 主机底层暗物质全栈闭环），与卷一 [rage9_rendering_pipeline_report.md](./rage9_rendering_pipeline_report.md) 及卷二 [rage9_rdna2_decompilation_atlas.md](./rage9_rdna2_decompilation_atlas.md) 合体构成全引擎 132 核 / 197,156 指令完整研究档案。
+
 > [!NOTE]
 > **全量实证范围**：本卷为 [rage9_rendering_pipeline_report.md](./rage9_rendering_pipeline_report.md)（卷一）与 [rage9_rdna2_decompilation_atlas.md](./rage9_rdna2_decompilation_atlas.md)（卷二）的深度补全**卷三**。本卷额外覆盖 **8 大外围高价值盲区（方向 9 – 方向 16）、78 枚零售核心着色器（68 枚来自 `shaders.rpf` + 10 枚直接切自 `game_scarlett_master.exe`）**——新增 **120,499 条原生 `gfx1013` 指令、639,328 字节机器码、1,988 字节嵌入式常量池、0 个解码错误字**，并与卷二合体达成 **132 枚零售着色器 / 197,156 条原生 RDNA2 指令 / 6,852 字节常量池 / 0 坏字** 的全栈深度覆写，外加 Xbox Series X/S 主机侧 `FSPX 4.1.1 (FSR4_Int8)`、`D3D12X` Console ABI、硬件 `BCPack` 与 121 GiB BVH4 重水化逐比特闭环对账。
 
@@ -110,14 +112,14 @@
 
 ## 目录导航
 
-- **Part IX** · [方向 9：体积云多散射缓存、2×2 密度阴影图与分级局域光体积步进](./rage9_rdna2_decompilation_atlas_vol3.md#L123-L945)（`L123–L945`，823 行）
-- **Part X** · [方向 10：浅水 HLL Riemann 仿真、11 层海洋位移栈与 44 B Compute 水面图元管线](./rage9_rdna2_decompilation_atlas_vol3.md#L946-L2280)（`L946–L2280`，1,335 行）
-- **Part XI** · [方向 11：多级联 3D 风场与 6 类气动尾流、实体灼烧 V-Buffer 与蒙皮流动血迹](./rage9_rdna2_decompilation_atlas_vol3.md#L2281-L4195)（`L2281–L4195`，1,915 行）
-- **Part XII** · [方向 12：延迟分块阴影接收、发丝自阴影掩码、78 KB 水面降噪与 95.6 KB 探针着光核](./rage9_rdna2_decompilation_atlas_vol3.md#L4196-L5316)（`L4196–L5316`，1,121 行）
-- **Part XIII** · [方向 13：零 LDS 单波 DFTL 毛发动力学、DQ-PTS 子丝插值与面部 HSS/皱纹闭环](./rage9_rdna2_decompilation_atlas_vol3.md#L5317-L6134)（`L5317–L6134`，818 行）
-- **Part XIV** · [方向 14：2-Layer RGB655 OIT、DOFAware 景深、镜头光晕与 GPU FP16 深度学习计算图](./rage9_rdna2_decompilation_atlas_vol3.md#L6135-L7947)（`L6135–L7947`，1,813 行）
-- **Part XV** · [方向 15：5 重眼球照膜逆反射/磨砂透射/清漆各向异性 PBR 与原生 Mesh Shader (MS/MSNC)](./rage9_rdna2_decompilation_atlas_vol3.md#L7948-L8881)（`L7948–L8881`，934 行）
-- **Part XVI** · [方向 16：主机侧暗物质全栈闭环（EXE 10 核 / FSR4_Int8 FSPX / D3D12X / BCPack / BVH4）](./rage9_rdna2_decompilation_atlas_vol3.md#L8882-L9647)（`L8882–L9647`，766 行）
+- **Part IX** · [方向 9：体积云多散射缓存、2×2 密度阴影图与分级局域光体积步进](./rage9_rdna2_decompilation_atlas_vol3.md#L125-L947)（`L125–L947`，823 行）
+- **Part X** · [方向 10：浅水 HLL Riemann 仿真、11 层海洋位移栈与 44 B Compute 水面图元管线](./rage9_rdna2_decompilation_atlas_vol3.md#L948-L2282)（`L948–L2282`，1,335 行）
+- **Part XI** · [方向 11：多级联 3D 风场与 6 类气动尾流、实体灼烧 V-Buffer 与蒙皮流动血迹](./rage9_rdna2_decompilation_atlas_vol3.md#L2283-L4197)（`L2283–L4197`，1,915 行）
+- **Part XII** · [方向 12：延迟分块阴影接收、发丝自阴影掩码、78 KB 水面降噪与 95.6 KB 探针着光核](./rage9_rdna2_decompilation_atlas_vol3.md#L4198-L5337)（`L4198–L5337`，1,140 行）
+- **Part XIII** · [方向 13：零 LDS 单波 DFTL 毛发动力学、DQ-PTS 子丝插值与面部 HSS/皱纹闭环](./rage9_rdna2_decompilation_atlas_vol3.md#L5338-L6155)（`L5338–L6155`，818 行）
+- **Part XIV** · [方向 14：2-Layer RGB655 OIT、DOFAware 景深、镜头光晕与 GPU FP16 深度学习计算图](./rage9_rdna2_decompilation_atlas_vol3.md#L6156-L7968)（`L6156–L7968`，1,813 行）
+- **Part XV** · [方向 15：5 重眼球照膜逆反射/磨砂透射/清漆各向异性 PBR 与原生 Mesh Shader (MS/MSNC)](./rage9_rdna2_decompilation_atlas_vol3.md#L7969-L8902)（`L7969–L8902`，934 行）
+- **Part XVI** · [方向 16：主机侧暗物质全栈闭环（EXE 10 核 / FSR4_Int8 FSPX / D3D12X / BCPack / BVH4）](./rage9_rdna2_decompilation_atlas_vol3.md#L8903-L9668)（`L8903–L9668`，766 行）
 
 ---
 # Part IX · 方向 9：体积云多散射缓存、2×2 密度阴影图与分级局域光体积步进
@@ -1214,7 +1216,7 @@ if (hL > 0.0f && hR < 0.0f) {        // [0x02a8..0x02b4] 右干床（注: hR>=0 
 } else {
     float sq_hR = sqrt(hR);
     float cR    = 3.1304953f * sq_hR;
-    if (hL < 0.0f && hR > 0.0f) {    // [0x02dc..0x02f0] 左干床
+    if (hL < 0.0f && hR > 0.0f) {    // [0x02e0..0x02f0] 左干床
         sL = uR - 6.2609906f * sq_hR;
         sR = uR + cR;
     } else if (!(hL < 0.0f && hR < 0.0f)) { // [0x030c..0x0370] 双湿床: Einfeldt / Roe 平均波速
@@ -2274,7 +2276,7 @@ void EmitWaterSurfacePrimitive(float3 A, float3 B, float3 C, float baseZ) {
 | `water_micro_geom` | `stitchMask8 = (dU<<6)\|(dD<<4)\|(dR<<2)\|dL`, 64-bit Patch `(x<<16\|y, lod<<26\|stitch<<14\|bodyId)` | 4 边 x 2-bit 跨级 LOD 缝合掩码与 Wave64 DPP 归约/前缀和发射 | `GenerateWaterPatches:0x18b0..0x1d18` |
 | `water_micro_geom` | 28B cpool `{1,1,0,0,1,1,0}`; 3-tap 双二次滤波 (`0.9267767, -1.707107, 0.8535534, 2.207107`) | 海洋-内陆四向过渡权重；3 次 `gather4` 对角省略双二次浅水 Clipmap 滤波 | `SurfacePrimitives:0x0810..0x0900`, `0x18f4..0x1b68` |
 | `water_micro_geom` | Hex-Tiling (`sqrt(3)/15, -1/15, 2/15`, `0xc083c5`, `0x3c6ef35f`, `bary^38.5 / bary^71`, `0x33800000`=$2^{-24}$) | 4 组六边形平铺纹理轰炸消除海浪平铺重复，权重 $\le 0.01$ 动态跳过 | `SurfacePrimitives:0x51a0..0x6470` |
-| `water_micro_geom` | 世界海洋边界 `|x+4096|/15360`, `|y|/17408`; 44B 图元 (`0xbc00=-1.0h`) + `+300.0f` 原子 Z 包围盒 | 30.72 km x 34.82 km 海洋范围；2.5D 世界平面 + 3 XY 半空间边方程图元与保序原子 Z 边界 | `SurfacePrimitives:0x7120..0x7198`, `0x7a8c..0x7ed4` |
+| `water_micro_geom` | 世界海洋边界 `\|x+4096\|/15360`, `\|y\|/17408`; 44B 图元 (`0xbc00=-1.0h`) + `+300.0f` 原子 Z 包围盒 | 30.72 km x 34.82 km 海洋范围；2.5D 世界平面 + 3 XY 半空间边方程图元与保序原子 Z 边界 | `SurfacePrimitives:0x7120..0x7198`, `0x7a8c..0x7ed4` |
 
 ---
 
@@ -4287,7 +4289,7 @@ void CS_BuildProjDecalTrailVertexBufferFromNodes(uint3 gid : SV_GroupID, uint ti
 | `slot0 (s4)` | `0x8c0` | `CBV 33` | — | `+0x00..0x3f` 上一帧逆视图投影矩阵 `prevInvViewProj`；`+0xdc` 帧抖动索引 `jitterIdx` |
 | `slot1 (s5)` | `0x000` | `SRV 10` (Buffer) | 340 B | `+0x110..0x11b` 太阳光反方向向量 `-L`（`s[84:86]`） |
 | `slot1 (s5)` | `0x060` | `SRV 16` (Buffer) | 288 B | `+4` 深度线性化系数 `s[80:83]`；`+16,+28,+40` 视锥射线基向量 `s[88:99]`；`+68` 分辨率与倒数 `s[72:75]` |
-| `slot1 (s5)` | `0x0a0` | `SRV 366` (Tex2D) | 4 B | 上一帧半分辨率打包 RT 阴影历史 `(histLen4 << 8) | sqrtShadow8` |
+| `slot1 (s5)` | `0x0a0` | `SRV 366` (Tex2D) | 4 B | 上一帧半分辨率打包 RT 阴影历史 `(histLen4 << 8) \| sqrtShadow8` |
 | `slot1 (s5)` | `0x0c0` | `SRV 364` (Tex2D) | 4 B | 当前帧全分辨率硬件深度 |
 | `slot1 (s5)` | `0x0e0` | `SRV 365` (Tex2D) | 4 B | 上一帧半分辨率线性深度 |
 | `slot1 (s5)` | `0x100` | `SRV 363` (Tex2D) | 4 B | 2D 屏幕运动矢量（`dmask:0x3`） |
@@ -4321,7 +4323,7 @@ if (abs(1.0f - abs(zCur) / abs(zExt)) >= 0.025f) { // 0x02e4: 0x3ccccccd
 
 // [0x0310..0x0514] 材质标志、12+12-bit 八面体法线与掠射角自适应阈值
 uint matFlags = SRV209.Load(samplePx).g;
-float3 N = DecodeOctNormal12x12(SRV205.Load(samplePx), 2.0f / 4095.0f); // 0x03c0..0x04a0, 0x3a000400=0.0004884005f
+float3 N = DecodeOctNormal12x12(SRV205.Load(samplePx), 2.0f / 4095.0f); // 0x03c0..0x04a0, 0x3a000801=0.0004884005f
 float3 V = normalize(ComputeViewRay(samplePx));
 float grazing = sqr(1.0f - abs(dot(V, N)));
 
@@ -4470,7 +4472,7 @@ float3 radSum = float3(0, 0, 0);
 float  wTotal = 0.0f;
 {
     float3 cRGB = SRV387.Load(px).rgb * SRV90.exposure;
-    float  lum  = dot(cRGB, float3(0.2125f, 0.7154f, 0.0721f)); // 0x3e59999a, 0x3f372474, 0x3d93dd98
+    float  lum  = dot(cRGB, float3(0.2125f, 0.7154f, 0.0721f)); // 0x3e59999a, 0x3f372474, 0x3d93a92a
     float  karisW = rcp(1.0f + lum * autoExp);
     float  gVis   = (1.0f + Lambda_GGX(NdotV, alpha)) / (1.0f + Lambda_GGX(NdotV, alpha) + Lambda_GGX(NdotL_c, alpha));
     radSum = cRGB * (karisW * gVis);
@@ -4956,7 +4958,7 @@ float  ign2 = fract(ign1 + 0.618034f); // 第二条棋盘格伴随射线的黄�
 //   s66 = 标准不透明场景深度；s67 = 含发丝深度缓冲 (Hair-Inclusive Depth Buffer)
 uint depthHandle = WaveActiveAnyTrue(pixelNeedsHairSS) ? s67 : s66;
 
-// [0x4d38..0x5360] 展开 6 步几何级数 x 2 射线 = 12 次 image_sample_lz
+// [0x4d34..0x5360] 展开 6 步几何级数 x 2 射线 = 12 次 image_sample_lz
 // 精确步长比例数组（公比精确为 1.3x）：
 static const float HAIR_STEP_T[6] = {
     0.03125000f, // t0
@@ -5187,27 +5189,46 @@ float2 octUV = (float2(rayXY) + Hash24Jitter(gridIdx, frame, 0xc083c5u)) / float
 float3 rayDir = ClarbergEqualAreaOctDecode(octUV * 2.0f - 1.0f);
 
 // [0x00614..0x00994] 6 字节超紧凑射线命中 G-Buffer 解包 (SRV 370, 6 x 1B) + 命中距离 (SRV 371)
-float hitDist = SRV371.Load(rayAtlasCoord).x;
-uint  b0_3    = SRV370.LoadDword0(rayAtlasCoord); // 字节 0..3
-uint  b4_5    = SRV370.LoadUshort2(rayAtlasCoord); // 字节 4..5
-bool  isEmissiveOnly = ((b0_3 & 1u) != 0u);
+// 勘误（Opus 5.5 审计，逐条对照汇编）：并非“1 次 Dword + 1 次 Ushort2”读取，而是 6 次 1B 类型化
+// buffer_load_format_x idxen（元素索引 6*i+0..5），再由 3 条 v_lshl_or_b32 在寄存器内拼出字节 0..3。
+// 原文（勘误前，保留对照）：uint  b0_3    = SRV370.LoadDword0(rayAtlasCoord); // 字节 0..3
+//                           uint  b4_5    = SRV370.LoadUshort2(rayAtlasCoord); // 字节 4..5
+uint  hitIdx  = rayLinearIdx * 6u;                  // [0x0528..0x0544] v_lshlrev_b32(1) + v_lshl_add_u32(<<2) = 6*i
+float hitDist = SRV371.Load(rayAtlasCoord).x;       // [0x0580] image_load dmask:0x1 (v15)
+uint  b0 = SRV370[hitIdx + 0u], b1 = SRV370[hitIdx + 1u], b2 = SRV370[hitIdx + 2u]; // [0x0554..0x0590] 6 x buffer_load_format_x
+uint  b3 = SRV370[hitIdx + 3u], b4 = SRV370[hitIdx + 4u], b5 = SRV370[hitIdx + 5u]; // b5 (v6) 一直存活到 Stage 4 [0x17454]
+uint  b0_3    = b0 | (b1 << 8) | (b2 << 16) | (b3 << 24); // 字节 0..3   [0x05e0..0x0618] v_lshl_or_b32 x 3
+uint  b4_5    = b4 | (b5 << 8);                           // 字节 4..5（汇编中 b4/b5 按字节独立使用，见下）
+bool  isEmissiveOnly = ((b0_3 & 1u) != 0u);                // [0x05f4] v_and_b32 1 + [0x0620] v_cmpx_eq_u32 0
 bool  isTwoSided     = false;
-bool  isValidHit     = ((b0_3 >> 31) != 0u);
+bool  isValidHit     = ((b0_3 >> 31) != 0u);               // [0x06d8] v_cmp_gt_i32 0, D（仅不透明布局分支内生成）
 
 if (!isEmissiveOnly) {
     // 不透明/漫反射布局：RGB555 反照率 (* 1/31) + 5+5 八面体法线 (* 2/31 - 1) + bit2 双面 + 3-bit 粗糙/次表面 (* 1/7)
-    albedo     = float3(bfe(b0_3, 3, 5), bfe(b0_3, 8, 5), bfe(b0_3, 13, 5)) * (1.0f / 31.0f);
-    hitNormal  = OctDecode5x5(bfe(b0_3, 18, 5), bfe(b0_3, 23, 5));
-    isTwoSided = ((b0_3 & 4u) != 0u); // v33，用于 Stage 3A vs 3B 分流
-    roughSSS   = float(bfe(b0_3, 28, 3)) * (1.0f / 7.0f);
+    // 勘误后的精确位域：bit0=0 | bit1 未名标志 | bit2 双面 | [3..5] 粗糙/次表面 | [6..10] 法线 Y | [11..15] 法线 X
+    //                   | [16..20] / [21..25] / [26..30] RGB555 反照率 | bit31 有效命中
+    // 原文（勘误前，保留对照）：
+    //   albedo     = float3(bfe(b0_3, 3, 5), bfe(b0_3, 8, 5), bfe(b0_3, 13, 5)) * (1.0f / 31.0f);
+    //   hitNormal  = OctDecode5x5(bfe(b0_3, 18, 5), bfe(b0_3, 23, 5));
+    //   roughSSS   = float(bfe(b0_3, 28, 3)) * (1.0f / 7.0f);
+    albedo     = float3(bfe(b0_3, 16, 5), bfe(b0_3, 21, 5), bfe(b0_3, 26, 5)) * (1.0f / 31.0f); // [0x0628..0x067c] 0x3d042108=1/31
+    hitNormal  = OctDecode5x5(bfe(b0_3, 11, 5), bfe(b0_3, 6, 5)); // [0x0664..0x06d0] 0x3d842108=2/31, -1；1-|x|-|y| 折叠 + [0x06f0] rsq 归一化
+    isTwoSided = ((b0_3 & 4u) != 0u); // v33，用于 Stage 3A vs 3B 分流   [0x0648] v_bfe_u32 v33, b0, 2, 1
+    flagBit1   = ((b0_3 & 2u) != 0u); // v19，[0x0640] v_bfe_u32 b0, 1, 1；于 [0x09b8] 生成 s3 掩码（语义未定）
+    roughSSS   = float(bfe(b0_3, 3, 3)) * (1.0f / 7.0f);         // [0x06f8..0x071c] 0x3e124925=1/7
 } else {
     // 纯自发光高动态布局：3 x 10-bit 无符号 FP10 (掩码 0x7fe0 经 v_fma_mix_f32 直接转 FP16/FP32!)
-    emissive   = Unpack3xFP10_ViaFmaMix(b0_3);
+    // 精确位域：[2..11] / [12..21] / [22..31] 分别经 <<3 / >>7 / >>17 对齐到 FP16 的 [5..14]（5e5m）  [0x0740..0x0764]
+    emissive   = Unpack3xFP10_ViaFmaMix(b0_3);                   // [0x07a0..0x07b0] v_fma_mix_f32 x s1（CB +0x08），[0x07b8..0x07c0] 再 x s0（CB +0x724）
+    isValidHit = any(emissive != 0.0f);                          // [0x07c4..0x07e4] 自发光布局以“任一通道非零”判定有效
 }
 // 字节 4..5：13-bit 命中点室内房间/门户 ID（0, 0x1ffd, 0x1ffe, 0x1fff 为室外/特殊哨兵）、水下标志、优先重追踪标志
-uint hitRoomID    = b4_5 & 0x1FFFu;
-bool isUnderwater = ((b4_5 & (1u << 13)) != 0u);
-bool highPrioBit  = ((b4_5 & (1u << 15)) != 0u); // 对应 byte5 bit7 -> 触发 Stage 4 原子优先计数
+// 勘误：13-bit ID 并非 b4_5 & 0x1FFF，而是 b4[0..5] | b5[0..6] << 6；b4 bit6 才是独立标志位（原文误作 bit13，bit13 实属房间号）
+// 原文（勘误前，保留对照）：uint hitRoomID    = b4_5 & 0x1FFFu;
+//                           bool isUnderwater = ((b4_5 & (1u << 13)) != 0u);
+uint hitRoomID    = (b4 & 0x3Fu) | ((b5 & 0x7Fu) << 6);      // [0x07f4..0x0810] v_and 63 / v_lshlrev 6 / v_and_or 0x1fc0；[0x0828..0x0834] 与 0x1ffd、0 比较
+bool isUnderwater = (((b4 >> 6) & 1u) != 0u);                // [0x0800..0x081c] -> s8（[0x083c]）；“水下”语义沿用原文标注，汇编仅证实位置
+bool highPrioBit  = ((b4_5 & (1u << 15)) != 0u); // 对应 byte5 bit7 -> 触发 Stage 4 原子优先计数   [0x17454] v_bfe_u32 v4, v6(b5), 7, 1
 float waterPlaneZ = SRV90[gridIdx];              // -1000.0f 表示无水面哨兵
 ```
 
@@ -5666,8 +5687,8 @@ if (vertInSpl != 0) {
 | `2` | `[0x0c40..0x0ce0]` | **外排斥变径胶囊 (Tapered Capsule)** | 沿局部 Y 轴 `[-halfH, +halfH]` 线性插值半径 `r(y) = lerp(rBot, rTop, t) + r_hair`，深度 `depth = r(y) - length(x, dy, z)`，法线 `normalize(x, dy, z)` |
 | `4` | `[0x0ce8..0x11b0]` | **扫掠圆柱 CCD (Swept Cylinder)** | 额外加载 `prevCenter (+0x40)` 与 `prevInvQuat (+0x30)` 变换上帧位置 `posCurr -> p_prevLoc`。若两端均在上下盖外侧直接剪枝；否则对线段 `p_prevLoc -> p_loc` 与端盖平面及 XZ 圆形柱面执行**解析二次方程射线求交**（`0f68..1050`、`1060..1144`），防止高速运动穿透颈部/躯干 |
 | `6` | `[0x11b8..0x15c4]` | **扫掠 OBB CCD (Swept OBB)** | 同样变换 `p_prevLoc`。若 `p_prevLoc` 已在盒内则沿最小穿透轴推出（`1254..1338`）；否则对 6 个平板做 **Kay-Kajiya 线段 Slab 裁剪**（`1340..14a4`）求出最早撞击点与退出方向 |
-| `16` | `[0x15c8..0x16ec]` | **内包容半椭球 (Hat/Hood Interior)** | 令 `x_pos = max(0, x)`，测试椭球归一化半径 `d = sqrt((x_pos/rx)^2 + (y/ry)^2 + (z/rz)^2) > 1`，将逸出粒子向内拉回（`-normalize(p)`，`depth = w^2 * |p| * (1 - 1/d)`），并在 +Y/-Y/X 边界施加 `topFade/botFade` 软衰减 |
-| `17` | `[0x16f0..0x1844]` | **内包容半变径胶囊 (Hat Interior)** | 令 `x_pos = max(0, x)`，沿 Y 轴插值容积半径 `r(y)`，当 `|p| > r(y)` 时向内拉回 `depth = w^2 * (|p| - r(y))` |
+| `16` | `[0x15c8..0x16ec]` | **内包容半椭球 (Hat/Hood Interior)** | 令 `x_pos = max(0, x)`，测试椭球归一化半径 `d = sqrt((x_pos/rx)^2 + (y/ry)^2 + (z/rz)^2) > 1`，将逸出粒子向内拉回（`-normalize(p)`，`depth = w^2 * \|p\| * (1 - 1/d)`），并在 +Y/-Y/X 边界施加 `topFade/botFade` 软衰减 |
+| `17` | `[0x16f0..0x1844]` | **内包容半变径胶囊 (Hat Interior)** | 令 `x_pos = max(0, x)`，沿 Y 轴插值容积半径 `r(y)`，当 `\|p\| > r(y)` 时向内拉回 `depth = w^2 * (\|p\| - r(y))` |
 | `20` | `[0x1848..0x1a00]` | **非对称 6xFP16 内包容体 (Asymmetric Cap)** | `dw0..2` 解包 6 个 FP16 参数，在 YZ 截面内向内收缩（`normal.x = -0.0f`），支持上下端非对称半径缩放与柔和过渡 |
 
 碰撞解算后经共轭四元数 `currInvQuat*` 旋回模拟局部空间（`[0x1a08..0x1a64]`）：
@@ -9640,7 +9661,7 @@ void RehydrateBvh4(const uint8_t* src, uint8_t* dst, const Geometry* geoms) {
 | **256B 基址编码** | 实例记录 BLAS 地址存 `ptr >> 8`；硬件 `image_bvh*_intersect_ray` `S# dword0 = base >> 8`，物理寻址 `base * 256 + (node & ~7) * 8`（`gfx1036` 硬件实测） | `dir04:185-186`：`blasBaseShr8 = nodeData.w`; 64-bit 模式 `nodePtr64 = (uint64(curBvhBaseShr8) << 5) + curNode`（`sr_tracing:1185`） |
 | **硬件描述符标志** | 1.0.2.1 全包 64 个 CS 的 **716 个站点**（638 条 `image_bvh_intersect_ray` + 78 条 `image_bvh64_intersect_ray`）100% 统一：`box_grow=0, box_sort_en=1, size=all_ones, triangle_return_mode=1, llc_noalloc=0, big_page=1, type=8` | `sr_tracing` 固定 `S# = {0, 0x80000000, -1, 0x890003FF}`；直接利用硬件按距离排序的 4 子节点返回值与 `v_min3/med3/max3` 无分支紧缩 |
 | **配对三角形叶子 `TRI0/TRI1`** | `Leaf +48` (`GeometryIndexAndFlags`) 的 **`bit 7 (0x80)`** 置位表示存在配对 `TRI1`（共用边顶点放槽 1,2，第四顶点放槽 3）；`+60` 存 `baryRemap` | `dir04:236, 254-255`：`triMeta = *(uint*)(leafAddr + 48); hasPairTri = (curType==0) && ((triMeta>>7)&1); nextSibling = hasPairTri ? (curNode\|1) : -1;`；`sr_tracing:1241-1243` 读 `+60` 配合魔数 `0x43312210 / 0x422 / 0x10218` 解出顶点槽 |
-| **返回字与 SDWA 剔除** | RDNA2 原生返回 `k*(T, det, b_i, b_j)` ($k = |d[k_z]|^3$)；397 站点取 `w0 * v_rcp_f32(w1)` 并用 `sext(w1[31:16])` 送 `v_mul_i32_i24` 做单周期背面剔除 | `dir04:259-263`：`denomHighSigned = int(int16_t(res.y >> 16)); passCull = (denomHighSigned * cullMode) >= 0; tHit = asfloat(res.x) * rcp(asfloat(res.y));` |
+| **返回字与 SDWA 剔除** | RDNA2 原生返回 `k*(T, det, b_i, b_j)` ($k = \lvert d[k_z]\rvert^3$)；397 站点取 `w0 * v_rcp_f32(w1)` 并用 `sext(w1[31:16])` 送 `v_mul_i32_i24` 做单周期背面剔除 | `dir04:259-263`：`denomHighSigned = int(int16_t(res.y >> 16)); passCull = (denomHighSigned * cullMode) >= 0; tHit = asfloat(res.x) * rcp(asfloat(res.y));` |
 | **BOX16 尾节点保护单元** | 硬件/转译求交先按 BOX32 预读 112B 再判类型，故 BOX16 构建末尾强制追加 1 个全零 64B 保护单元并计入 `totalSizeIn64BNodes` | 彻底消除最后一个 64B BOX16 节点被 112B 宽加载读穿压缩缓冲区边界的页故障风险 |
 
 ---

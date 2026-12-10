@@ -350,8 +350,8 @@ if (vertInSpl != 0) {
 | `2` | `[0x0c40..0x0ce0]` | **外排斥变径胶囊 (Tapered Capsule)** | 沿局部 Y 轴 `[-halfH, +halfH]` 线性插值半径 `r(y) = lerp(rBot, rTop, t) + r_hair`，深度 `depth = r(y) - length(x, dy, z)`，法线 `normalize(x, dy, z)` |
 | `4` | `[0x0ce8..0x11b0]` | **扫掠圆柱 CCD (Swept Cylinder)** | 额外加载 `prevCenter (+0x40)` 与 `prevInvQuat (+0x30)` 变换上帧位置 `posCurr -> p_prevLoc`。若两端均在上下盖外侧直接剪枝；否则对线段 `p_prevLoc -> p_loc` 与端盖平面及 XZ 圆形柱面执行**解析二次方程射线求交**（`0f68..1050`、`1060..1144`），防止高速运动穿透颈部/躯干 |
 | `6` | `[0x11b8..0x15c4]` | **扫掠 OBB CCD (Swept OBB)** | 同样变换 `p_prevLoc`。若 `p_prevLoc` 已在盒内则沿最小穿透轴推出（`1254..1338`）；否则对 6 个平板做 **Kay-Kajiya 线段 Slab 裁剪**（`1340..14a4`）求出最早撞击点与退出方向 |
-| `16` | `[0x15c8..0x16ec]` | **内包容半椭球 (Hat/Hood Interior)** | 令 `x_pos = max(0, x)`，测试椭球归一化半径 `d = sqrt((x_pos/rx)^2 + (y/ry)^2 + (z/rz)^2) > 1`，将逸出粒子向内拉回（`-normalize(p)`，`depth = w^2 * |p| * (1 - 1/d)`），并在 +Y/-Y/X 边界施加 `topFade/botFade` 软衰减 |
-| `17` | `[0x16f0..0x1844]` | **内包容半变径胶囊 (Hat Interior)** | 令 `x_pos = max(0, x)`，沿 Y 轴插值容积半径 `r(y)`，当 `|p| > r(y)` 时向内拉回 `depth = w^2 * (|p| - r(y))` |
+| `16` | `[0x15c8..0x16ec]` | **内包容半椭球 (Hat/Hood Interior)** | 令 `x_pos = max(0, x)`，测试椭球归一化半径 `d = sqrt((x_pos/rx)^2 + (y/ry)^2 + (z/rz)^2) > 1`，将逸出粒子向内拉回（`-normalize(p)`，`depth = w^2 * \|p\| * (1 - 1/d)`），并在 +Y/-Y/X 边界施加 `topFade/botFade` 软衰减 |
+| `17` | `[0x16f0..0x1844]` | **内包容半变径胶囊 (Hat Interior)** | 令 `x_pos = max(0, x)`，沿 Y 轴插值容积半径 `r(y)`，当 `\|p\| > r(y)` 时向内拉回 `depth = w^2 * (\|p\| - r(y))` |
 | `20` | `[0x1848..0x1a00]` | **非对称 6xFP16 内包容体 (Asymmetric Cap)** | `dw0..2` 解包 6 个 FP16 参数，在 YZ 截面内向内收缩（`normal.x = -0.0f`），支持上下端非对称半径缩放与柔和过渡 |
 
 碰撞解算后经共轭四元数 `currInvQuat*` 旋回模拟局部空间（`[0x1a08..0x1a64]`）：

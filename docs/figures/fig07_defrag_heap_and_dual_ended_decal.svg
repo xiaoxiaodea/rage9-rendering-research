@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 7 · GPU 无锁堆整理器 DefragHeap 与双端队列贴花调度</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">上：显存碎片全在 GPU 原位整理；下：同一队列两端分流，兼顾 K-Cache 占用率与边缘发散度</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="904" height="152" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="480" y="118" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">GPU 端无锁堆碎片整理（DefragHeap 5-Pass · 零 CPU 停顿）</text>
+<text x="72" y="156" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">整理前</text>
+<rect x="116" y="134" width="130" height="34" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="181.0" y="155" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">已用 A</text>
+<rect x="246" y="134" width="110" height="34" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="301.0" y="155" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#DC2626" text-anchor="middle">空洞 (Footer)</text>
+<rect x="356" y="134" width="150" height="34" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="431.0" y="155" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">已用 B</text>
+<rect x="506" y="134" width="80" height="34" rx="5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="546.0" y="155" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#DC2626" text-anchor="middle">空洞</text>
+<rect x="586" y="134" width="120" height="34" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="646.0" y="155" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">已用 C</text>
+<rect x="706" y="134" width="200" height="34" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="806.0" y="155" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">尾部大空闲区</text>
+<line x1="480.0" y1="170.0" x2="480.0" y2="190.8" stroke="#0D9488" stroke-width="2.2"/><polygon points="480.0,196.0 476.4,188.5 483.6,188.5" fill="#0D9488"/>
+<rect x="500" y="173" width="300" height="20" rx="10.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="650.0" y="186.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#0D9488" text-anchor="middle">Footer 原子 CAS 左切分 + 1024T 二叉树合并</text>
+<text x="72" y="218" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#0D9488" text-anchor="middle">整理后</text>
+<rect x="116" y="198" width="130" height="34" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="181.0" y="219" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">已用 A</text>
+<rect x="246" y="198" width="150" height="34" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="321.0" y="219" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">已用 B (重定位)</text>
+<rect x="396" y="198" width="120" height="34" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="456.0" y="219" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">已用 C (重定位)</text>
+<rect x="516" y="198" width="390" height="34" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="711.0" y="219" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#16A34A" text-anchor="middle">连续大空闲块（0xF0070000 边界标记）</text>
+<rect x="28" y="262" width="904" height="162" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="480" y="288" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">双端 8×8 Tile 队列：Scalarized vs Vectorized 双路径投射贴花</text>
+<rect x="48" y="310" width="210" height="96" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="153" y="336" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13.5" font-weight="700" fill="#2563EB" text-anchor="middle">Scalarized 路径</text>
+<text x="153" y="358" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">从队头消费统一 Tile</text>
+<rect x="68" y="372" width="170" height="22" rx="11.0" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/><text x="153.0" y="386.78" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">VGPR 72 · 7 Waves (+75%)</text>
+<rect x="702" y="310" width="210" height="96" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<text x="807" y="336" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13.5" font-weight="700" fill="#D97706" text-anchor="middle">Vectorized 路径</text>
+<text x="807" y="358" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="middle">从队尾逆向消费杂乱 Tile</text>
+<rect x="722" y="372" width="170" height="22" rx="11.0" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/><text x="807.0" y="386.78" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">VGPR 117 · 免串行阻塞</text>
+<line x1="302.0" y1="358.0" x2="266.3" y2="358.0" stroke="#2563EB" stroke-width="2.5"/><polygon points="260.0,358.0 269.0,353.7 269.0,362.3" fill="#2563EB"/>
+<line x1="658.0" y1="358.0" x2="693.7" y2="358.0" stroke="#D97706" stroke-width="2.5"/><polygon points="700.0,358.0 691.0,362.3 691.0,353.7" fill="#D97706"/>
+<rect x="304" y="332" width="32" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="320" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#2563EB" text-anchor="middle">■</text>
+<rect x="339" y="332" width="32" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="355" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#2563EB" text-anchor="middle">■</text>
+<rect x="374" y="332" width="32" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="390" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#2563EB" text-anchor="middle">■</text>
+<rect x="409" y="332" width="32" height="52" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="425" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#2563EB" text-anchor="middle">■</text>
+<rect x="444" y="332" width="32" height="52" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="460" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#CBD5E1" text-anchor="middle">·</text>
+<rect x="479" y="332" width="32" height="52" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="495" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#CBD5E1" text-anchor="middle">·</text>
+<rect x="514" y="332" width="32" height="52" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+<text x="530" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#D97706" text-anchor="middle">◈</text>
+<rect x="549" y="332" width="32" height="52" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+<text x="565" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#D97706" text-anchor="middle">◈</text>
+<rect x="584" y="332" width="32" height="52" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+<text x="600" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#D97706" text-anchor="middle">◈</text>
+<rect x="619" y="332" width="32" height="52" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+<text x="635" y="363" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#D97706" text-anchor="middle">◈</text>
+<text x="480" y="320" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">共享 8×8 Tile 双端缓冲（u26 / u29）</text>
+<text x="374" y="404" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">◀ 队头 (单一贴花)</text>
+<text x="586" y="404" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">队尾 (多贴花交界) ▶</text>
+</svg>

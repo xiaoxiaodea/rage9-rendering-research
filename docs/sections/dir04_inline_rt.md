@@ -1372,7 +1372,7 @@ void CS_RaytraceVBuffer_RayBinning_ShaderBinning_Mixed(uint3 gtid : SV_GroupThre
 | SRV | table slot 0 | `s4` | `0x048` (`0x120` / 288B) | `t12` | 2044B | 4 dw | 云影衰减参数（`+0x244`: `cloudMin, cloudBias`） |
 | SRV | table slot 0 | `s4` | `0x050` (`0x140` / 320B) | `t13` | 2048B | 4 dw | 全局渲染参数（`+0x134` 偏置系数、`+0x5dc..0x5fc` SSS/3x3 抖动种子、`+0x710` shaderHash） |
 | SRV | table slot 0 | `s4` | `0x078` (`0x1e0` / 480B) | `t214` | 32B | 4 dw | 角色/微表面局部切线基表（`+0..12`, `+12..24`，11-bit ID 索引） |
-| SRV | table slot 0 | `s4` | `0x090` (`0x240` / 576B) | `t37` | 4B | 4 dw | **128x128x8 3D Blue Noise 缓冲**（`idx = (x&127) | ((y&127)<<7) | ((frame&7)<<14)`，3x u8） |
+| SRV | table slot 0 | `s4` | `0x090` (`0x240` / 576B) | `t37` | 4B | 4 dw | **128x128x8 3D Blue Noise 缓冲**（`idx = (x&127) \| ((y&127)<<7) \| ((frame&7)<<14)`，3x u8） |
 | SRV | table slot 0 | `s4` | `0x098` (`0x260` / 608B) | `t7` | 48B | 4 dw | 角色实例属性表（`+12` 高 16b 查 `t64`） |
 | SRV | table slot 0 | `s4` | `0x0a0` (`0x280` / 640B) | `t93` | 48B | 4 dw | 次表面散射（SSS）阴影法线退缩曲线表（`+36/+40/+44`: 指数插值参数） |
 | SRV | table slot 0 | `s4` | `0x0a8` (`0x2a0` / 672B) | `t351` | 32B | 4 dw | **世界空间 2x4 UV 投影矩阵表**（32B/项，内联树叶 Alpha-Test 直接将 `hitPos` 投影为 `(u,v)`！） |
@@ -1408,7 +1408,7 @@ static const uint2 kOneOver8Pattern[8] = {
 | 2 | `0x24f8` | 上半场 | Pass 1 主追踪 | BLAS | `t355` | Per-Lane 8-entry 环形短栈 + `0x29fc` `image_sample_lz d16` 树叶 Alpha-Test |
 | 3 | `0x2e88` | 上半场 | Pass 2 薄片背面穿透 | TLAS | `t355` | 仅当 `hitT < 0.4m && isBackface && matBit13` 触发，原点前推 `hitT + 0.001m` |
 | 4 | `0x35c4` | 上半场 | Pass 2 薄片背面穿透 | BLAS | `t355` | 同 Pass 1 BLAS + `0x3a8c` `d16` 树叶 Alpha-Test |
-| 5 | `0x3e08` | 上半场 | Pass 3 副 TLAS 补漏 | TLAS | `t356` | 仅当 Pass 1/2 未命中（`v51 == 0`）时触发，附加 rayFlags `| 0x204` |
+| 5 | `0x3e08` | 上半场 | Pass 3 副 TLAS 补漏 | TLAS | `t356` | 仅当 Pass 1/2 未命中（`v51 == 0`）时触发，附加 rayFlags `\| 0x204` |
 | 6 | `0x455c` | 上半场 | Pass 3 副 TLAS 补漏 | BLAS | `t356` | 同 Pass 1 BLAS + `0x4a7c` `d16` 树叶 Alpha-Test |
 | 7 | `0xb568` | 下半场（主像素非天空） | Pass 1 主追踪 | TLAS | `t355` | 与 #1 逻辑完全镜像，输入为主像素 `(v1, v6)` |
 | 8 | `0xbc80` | 下半场 | Pass 1 主追踪 | BLAS | `t355` | 与 #2 逻辑完全镜像 |

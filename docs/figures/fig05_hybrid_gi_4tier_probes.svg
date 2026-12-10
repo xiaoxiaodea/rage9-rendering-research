@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" width="960" height="446">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="446" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 5 · 四级混合全局光照（GI）空间层级与防穿墙机制</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">由近及远四级无缝接力：屏幕探针保焦散 -&gt; 世界探针防漏光 -&gt; 粗体素 -&gt; 天空球</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="904" height="336" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<path d="M 52 368 A 428 260 0 0 1 908 368" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2" stroke-dasharray="6,4"/>
+<rect x="740" y="108" width="166" height="26" rx="13.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="823.0" y="124.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">L4 · SkyProbe / 7-SH 天空</text>
+<rect x="520" y="174" width="340" height="184" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<line x1="520" y1="174" x2="520" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="562" y1="174" x2="562" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="604" y1="174" x2="604" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="646" y1="174" x2="646" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="688" y1="174" x2="688" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="730" y1="174" x2="730" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="772" y1="174" x2="772" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="814" y1="174" x2="814" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="856" y1="174" x2="856" y2="358" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="520" y1="174" x2="860" y2="174" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="520" y1="220" x2="860" y2="220" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="520" y1="266" x2="860" y2="266" stroke="#DDD6FE" stroke-width="1"/>
+<line x1="520" y1="312" x2="860" y2="312" stroke="#DDD6FE" stroke-width="1"/>
+<rect x="670" y="186" width="174" height="24" rx="12.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/><text x="757.0" y="201.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#7C3AED" text-anchor="middle">L3 · 粗体素 / 远景回退</text>
+<rect x="256" y="212" width="304" height="146" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<rect x="270" y="222" width="200" height="24" rx="12.0" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/><text x="370.0" y="237.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">L2 · 世界空间稀疏探针缓存</text>
+<rect x="418" y="254" width="24" height="104" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.6"/>
+<circle cx="294" cy="280" r="8" fill="#0D9488" stroke="#FFF" stroke-width="2"/>
+<circle cx="294" cy="328" r="8" fill="#0D9488" stroke="#FFF" stroke-width="2"/>
+<circle cx="356" cy="280" r="8" fill="#0D9488" stroke="#FFF" stroke-width="2"/>
+<circle cx="356" cy="328" r="8" fill="#0D9488" stroke="#FFF" stroke-width="2"/>
+<circle cx="430" cy="280" r="8" fill="#DC2626" stroke="#FFF" stroke-width="2"/>
+<circle cx="430" cy="328" r="8" fill="#DC2626" stroke="#FFF" stroke-width="2"/>
+<circle cx="496" cy="280" r="8" fill="#0D9488" stroke="#FFF" stroke-width="2"/>
+<circle cx="496" cy="328" r="8" fill="#0D9488" stroke="#FFF" stroke-width="2"/>
+<rect x="352" y="366" width="176" height="22" rx="11.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/><text x="440.0" y="380.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">红点: 背面&gt;6.25% 禁用防漏光</text>
+<rect x="120" y="254" width="156" height="104" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<text x="198" y="276" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#D97706" text-anchor="middle">L1 · Screen Probes</text>
+<circle cx="148" cy="302" r="4.5" fill="#D97706"/>
+<circle cx="148" cy="302" r="9" fill="none" stroke="#FCD34D" stroke-width="1.5"/>
+<circle cx="182" cy="316" r="4.5" fill="#D97706"/>
+<circle cx="182" cy="316" r="9" fill="none" stroke="#FCD34D" stroke-width="1.5"/>
+<circle cx="216" cy="298" r="4.5" fill="#D97706"/>
+<circle cx="216" cy="298" r="9" fill="none" stroke="#FCD34D" stroke-width="1.5"/>
+<circle cx="246" cy="316" r="4.5" fill="#D97706"/>
+<circle cx="246" cy="316" r="9" fill="none" stroke="#FCD34D" stroke-width="1.5"/>
+<text x="198" y="348" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">保留反射焦散 (非零重归)</text>
+<line x1="48" y1="358" x2="912" y2="358" stroke="#334155" stroke-width="3"/>
+<polygon points="62,326 102,304 102,348" fill="#0F172A"/>
+<text x="82" y="380" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">相机</text>
+<polyline points="102,324 148,302 294,280 580,242 696,138" fill="none" stroke="#D97706" stroke-width="2.4"/>
+<polygon points="700.0,134.0 696.2,143.2 690.4,136.8" fill="#D97706"/>
+<rect x="48" y="396" width="864" height="24" rx="12.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="480.0" y="411.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">FinalGather 最终合成：3 轮蓄水池采样 + 4 开关（SSS 背光 / Bent Normal / 4-Tap 低分 GI / 半分探针）</text>
+</svg>

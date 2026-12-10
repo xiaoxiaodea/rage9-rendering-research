@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="440" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 1 · RAGE 9 一帧双轨异步渲染全景</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">两条硬件队列并行重叠：计算轨吞掉剔除、物理与光追，图形轨专注高吞吐光栅与着色</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="94" width="904" height="134" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.6"/>
+<rect x="28" y="250" width="904" height="134" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.6"/>
+<rect x="42" y="106" width="130" height="24" rx="12.0" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="107.0" y="121.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#7C3AED" text-anchor="middle">Async Compute 轨</text>
+<rect x="42" y="260" width="130" height="24" rx="12.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="107.0" y="275.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">Direct Graphics 轨</text>
+<rect x="46" y="142" width="130" height="72" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="46" y="142" width="130" height="6" rx="3" fill="#7C3AED"/>
+<text x="111.0" y="176" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">0. 流送重水化</text>
+<text x="111.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">BCPack + BVH4</text>
+<rect x="194" y="142" width="134" height="72" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="194" y="142" width="134" height="6" rx="3" fill="#0D9488"/>
+<text x="261.0" y="176" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">1. 物理仿真</text>
+<text x="261.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">风场 / 浅水 / SMH</text>
+<rect x="346" y="142" width="134" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="346" y="142" width="134" height="6" rx="3" fill="#2563EB"/>
+<text x="413.0" y="176" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">2. 两阶段剔除</text>
+<text x="413.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">Prev+Cur Hi-Z</text>
+<rect x="498" y="142" width="134" height="72" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="498" y="142" width="134" height="6" rx="3" fill="#D97706"/>
+<text x="565.0" y="176" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">3. 内联光追</text>
+<text x="565.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">RT 阴影 / 反射 / GI</text>
+<rect x="650" y="142" width="134" height="72" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="650" y="142" width="134" height="6" rx="3" fill="#0D9488"/>
+<text x="717.0" y="176" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">4. 体散射 &amp; 云</text>
+<text x="717.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">Froxel / 多散射</text>
+<rect x="802" y="142" width="114" height="72" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="802" y="142" width="114" height="6" rx="3" fill="#7C3AED"/>
+<text x="859.0" y="176" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">5. GPU 整理</text>
+<text x="859.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">DefragHeap</text>
+<line x1="178.0" y1="178.0" x2="186.8" y2="178.0" stroke="#334155" stroke-width="1.8"/><polygon points="192.0,178.0 184.5,181.6 184.5,174.4" fill="#334155"/>
+<line x1="330.0" y1="178.0" x2="338.8" y2="178.0" stroke="#334155" stroke-width="1.8"/><polygon points="344.0,178.0 336.5,181.6 336.5,174.4" fill="#334155"/>
+<line x1="482.0" y1="178.0" x2="490.8" y2="178.0" stroke="#334155" stroke-width="1.8"/><polygon points="496.0,178.0 488.5,181.6 488.5,174.4" fill="#334155"/>
+<line x1="634.0" y1="178.0" x2="642.8" y2="178.0" stroke="#334155" stroke-width="1.8"/><polygon points="648.0,178.0 640.5,181.6 640.5,174.4" fill="#334155"/>
+<line x1="786.0" y1="178.0" x2="794.8" y2="178.0" stroke="#334155" stroke-width="1.8"/><polygon points="800.0,178.0 792.5,181.6 792.5,174.4" fill="#334155"/>
+<rect x="46" y="298" width="152" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="46" y="298" width="152" height="6" rx="3" fill="#2563EB"/>
+<text x="122.0" y="332" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">A. 原生 Mesh Shader</text>
+<text x="122.0" y="352" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">零 AS · 零 LDS</text>
+<rect x="220" y="298" width="152" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="220" y="298" width="152" height="6" rx="3" fill="#2563EB"/>
+<text x="296.0" y="332" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">B. 6-Surface G-Buf</text>
+<text x="296.0" y="352" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">5 MRT FP16 + D/S</text>
+<rect x="394" y="298" width="152" height="72" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="394" y="298" width="152" height="6" rx="3" fill="#D97706"/>
+<text x="470.0" y="332" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">C. 延迟 PBR 光照</text>
+<text x="470.0" y="352" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">184 变体微光学</text>
+<rect x="568" y="298" width="152" height="72" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="568" y="298" width="152" height="6" rx="3" fill="#0D9488"/>
+<text x="644.0" y="332" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">D. 半透明 &amp; 景深</text>
+<text x="644.0" y="352" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">2-Layer OIT / DOF</text>
+<rect x="742" y="298" width="174" height="72" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="742" y="298" width="174" height="6" rx="3" fill="#16A34A"/>
+<text x="829.0" y="332" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">E. 超分 &amp; 色调映射</text>
+<text x="829.0" y="352" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="500" fill="#64748B" text-anchor="middle">TAA2 / FSR4 / ACES</text>
+<line x1="200.0" y1="334.0" x2="212.8" y2="334.0" stroke="#334155" stroke-width="1.8"/><polygon points="218.0,334.0 210.5,337.6 210.5,330.4" fill="#334155"/>
+<line x1="374.0" y1="334.0" x2="386.8" y2="334.0" stroke="#334155" stroke-width="1.8"/><polygon points="392.0,334.0 384.5,337.6 384.5,330.4" fill="#334155"/>
+<line x1="548.0" y1="334.0" x2="560.8" y2="334.0" stroke="#334155" stroke-width="1.8"/><polygon points="566.0,334.0 558.5,337.6 558.5,330.4" fill="#334155"/>
+<line x1="722.0" y1="334.0" x2="734.8" y2="334.0" stroke="#334155" stroke-width="1.8"/><polygon points="740.0,334.0 732.5,337.6 732.5,330.4" fill="#334155"/>
+<path d="M 413 214 C 413 250, 182 250, 182 290" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/>
+<polygon points="182.0,296.0 178.2,288.0 185.8,288.0" fill="#2563EB"/>
+<rect x="261" y="230" width="68" height="20" rx="10.0" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/><text x="295.0" y="243.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">可见列表</text>
+<path d="M 565 214 C 565 250, 470 250, 470 290" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5,4"/>
+<polygon points="470.0,296.0 466.2,288.0 473.8,288.0" fill="#D97706"/>
+<rect x="482" y="230" width="68" height="20" rx="10.0" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/><text x="516.0" y="243.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">RT/GI</text>
+<path d="M 717 214 C 717 250, 644 250, 644 290" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="5,4"/>
+<polygon points="644.0,296.0 640.2,288.0 647.8,288.0" fill="#0D9488"/>
+<rect x="648" y="230" width="68" height="20" rx="10.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/><text x="682.0" y="243.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#0D9488" text-anchor="middle">体散射</text>
+<rect x="28" y="396" width="904" height="28" rx="14.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/><text x="480.0" y="413.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">D3D12X 无 Fence 管线底部同步（Slot 71-74 write64 / wait64）无缝编织 1 Direct + 5 Async 队列</text>
+</svg>

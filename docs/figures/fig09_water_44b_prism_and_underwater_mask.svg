@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 9 · 44 B Compute 水面三棱柱与半沉水面遮罩闭环</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">11 层海洋位移产 44 B 三棱柱；屏幕仅对跨水线红块做逐像素求交，实现无接缝半沉视角</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="460" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="258" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">半沉水面近平面朝向计数（无缝水线）</text>
+<rect x="64" y="146" width="260" height="210" rx="6" fill="#EFF6FF" stroke="#334155" stroke-width="1.6"/>
+<path d="M 64 256 L 64.0 256.0 L 74.0 263.8 L 84.0 270.1 L 94.0 273.6 L 104.0 273.5 L 114.0 270.0 L 124.0 263.7 L 134.0 255.8 L 144.0 248.0 L 154.0 241.8 L 164.0 238.4 L 174.0 238.5 L 184.0 242.1 L 194.0 248.4 L 204.0 256.3 L 214.0 264.1 L 224.0 270.3 L 234.0 273.6 L 244.0 273.5 L 254.0 269.8 L 264.0 263.4 L 274.0 255.5 L 284.0 247.8 L 294.0 241.6 L 304.0 238.3 L 314.0 238.6 L 324.0 242.3 L 324 356 L 64 356 Z" fill="#99F6E4" stroke="#0D9488" stroke-width="3"/>
+<rect x="122" y="174" width="144" height="28" rx="14.0" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/><text x="194.0" y="192.32" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#2563EB" text-anchor="middle">水上 · 计数 = 128</text>
+<rect x="122" y="294" width="144" height="28" rx="14.0" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/><text x="194.0" y="312.32" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0D9488" text-anchor="middle">水下 · 计数 = 129</text>
+<polygon points="366,184 446,166 462,216" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<polygon points="366,284 446,266 462,316" fill="#E0F2FE" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4,2"/>
+<line x1="366" y1="184" x2="366" y2="284" stroke="#334155" stroke-width="1.8"/>
+<line x1="446" y1="166" x2="446" y2="266" stroke="#334155" stroke-width="1.4" stroke-dasharray="3,2"/>
+<line x1="462" y1="216" x2="462" y2="316" stroke="#334155" stroke-width="1.8"/>
+<text x="414" y="344" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#0D9488" text-anchor="middle">44 B 三棱柱</text>
+<text x="414" y="362" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#64748B" text-anchor="middle">顶+底+3边</text>
+<rect x="64" y="384" width="396" height="24" rx="12.0" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="262.0" y="399.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">IEEE-754 符号位 5 平面按位 AND 无分支求交</text>
+<rect x="508" y="92" width="424" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="720" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">16×16 Tile 三桶稀疏分类（省 90%+ 像素测试）</text>
+<rect x="556" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="592" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="628" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="664" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="700" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="736" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="772" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="808" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="844" y="146" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="556" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="592" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="628" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="664" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="700" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="736" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="772" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="808" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="844" y="182" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="556" y="218" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="592" y="218" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="628" y="218" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="664" y="218" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="700" y="218" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+<rect x="736" y="218" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="772" y="218" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="808" y="218" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="844" y="218" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="556" y="254" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="592" y="254" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="628" y="254" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="664" y="254" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="700" y="254" width="34" height="34" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+<rect x="736" y="254" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="772" y="254" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="808" y="254" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="844" y="254" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="556" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="592" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="628" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="664" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="700" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="736" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="772" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="808" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="844" y="290" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="556" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="592" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="628" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="664" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="700" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="736" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="772" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="808" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="844" y="326" width="34" height="34" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+<rect x="534" y="378" width="114" height="28" rx="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="591.0" y="395.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">桶 0: 纯水上</text>
+<rect x="662" y="378" width="114" height="28" rx="14.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="719.0" y="395.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">桶 1: 纯水下</text>
+<rect x="790" y="378" width="124" height="28" rx="14.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/><text x="852.0" y="395.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#DC2626" text-anchor="middle">桶 2: 逐像素精测</text>
+</svg>

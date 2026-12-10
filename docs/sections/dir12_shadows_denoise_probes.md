@@ -92,7 +92,7 @@
 | `slot0 (s4)` | `0x8c0` | `CBV 33` | — | `+0x00..0x3f` 上一帧逆视图投影矩阵 `prevInvViewProj`；`+0xdc` 帧抖动索引 `jitterIdx` |
 | `slot1 (s5)` | `0x000` | `SRV 10` (Buffer) | 340 B | `+0x110..0x11b` 太阳光反方向向量 `-L`（`s[84:86]`） |
 | `slot1 (s5)` | `0x060` | `SRV 16` (Buffer) | 288 B | `+4` 深度线性化系数 `s[80:83]`；`+16,+28,+40` 视锥射线基向量 `s[88:99]`；`+68` 分辨率与倒数 `s[72:75]` |
-| `slot1 (s5)` | `0x0a0` | `SRV 366` (Tex2D) | 4 B | 上一帧半分辨率打包 RT 阴影历史 `(histLen4 << 8) | sqrtShadow8` |
+| `slot1 (s5)` | `0x0a0` | `SRV 366` (Tex2D) | 4 B | 上一帧半分辨率打包 RT 阴影历史 `(histLen4 << 8) \| sqrtShadow8` |
 | `slot1 (s5)` | `0x0c0` | `SRV 364` (Tex2D) | 4 B | 当前帧全分辨率硬件深度 |
 | `slot1 (s5)` | `0x0e0` | `SRV 365` (Tex2D) | 4 B | 上一帧半分辨率线性深度 |
 | `slot1 (s5)` | `0x100` | `SRV 363` (Tex2D) | 4 B | 2D 屏幕运动矢量（`dmask:0x3`） |
@@ -126,7 +126,7 @@ if (abs(1.0f - abs(zCur) / abs(zExt)) >= 0.025f) { // 0x02e4: 0x3ccccccd
 
 // [0x0310..0x0514] 材质标志、12+12-bit 八面体法线与掠射角自适应阈值
 uint matFlags = SRV209.Load(samplePx).g;
-float3 N = DecodeOctNormal12x12(SRV205.Load(samplePx), 2.0f / 4095.0f); // 0x03c0..0x04a0, 0x3a000400=0.0004884005f
+float3 N = DecodeOctNormal12x12(SRV205.Load(samplePx), 2.0f / 4095.0f); // 0x03c0..0x04a0, 0x3a000801=0.0004884005f
 float3 V = normalize(ComputeViewRay(samplePx));
 float grazing = sqr(1.0f - abs(dot(V, N)));
 
@@ -275,7 +275,7 @@ float3 radSum = float3(0, 0, 0);
 float  wTotal = 0.0f;
 {
     float3 cRGB = SRV387.Load(px).rgb * SRV90.exposure;
-    float  lum  = dot(cRGB, float3(0.2125f, 0.7154f, 0.0721f)); // 0x3e59999a, 0x3f372474, 0x3d93dd98
+    float  lum  = dot(cRGB, float3(0.2125f, 0.7154f, 0.0721f)); // 0x3e59999a, 0x3f372474, 0x3d93a92a
     float  karisW = rcp(1.0f + lum * autoExp);
     float  gVis   = (1.0f + Lambda_GGX(NdotV, alpha)) / (1.0f + Lambda_GGX(NdotV, alpha) + Lambda_GGX(NdotL_c, alpha));
     radSum = cRGB * (karisW * gVis);
@@ -761,7 +761,7 @@ float  ign2 = fract(ign1 + 0.618034f); // 第二条棋盘格伴随射线的黄�
 //   s66 = 标准不透明场景深度；s67 = 含发丝深度缓冲 (Hair-Inclusive Depth Buffer)
 uint depthHandle = WaveActiveAnyTrue(pixelNeedsHairSS) ? s67 : s66;
 
-// [0x4d38..0x5360] 展开 6 步几何级数 x 2 射线 = 12 次 image_sample_lz
+// [0x4d34..0x5360] 展开 6 步几何级数 x 2 射线 = 12 次 image_sample_lz
 // 精确步长比例数组（公比精确为 1.3x）：
 static const float HAIR_STEP_T[6] = {
     0.03125000f, // t0
@@ -992,27 +992,46 @@ float2 octUV = (float2(rayXY) + Hash24Jitter(gridIdx, frame, 0xc083c5u)) / float
 float3 rayDir = ClarbergEqualAreaOctDecode(octUV * 2.0f - 1.0f);
 
 // [0x00614..0x00994] 6 字节超紧凑射线命中 G-Buffer 解包 (SRV 370, 6 x 1B) + 命中距离 (SRV 371)
-float hitDist = SRV371.Load(rayAtlasCoord).x;
-uint  b0_3    = SRV370.LoadDword0(rayAtlasCoord); // 字节 0..3
-uint  b4_5    = SRV370.LoadUshort2(rayAtlasCoord); // 字节 4..5
-bool  isEmissiveOnly = ((b0_3 & 1u) != 0u);
+// 勘误（Opus 5.5 审计，逐条对照汇编）：并非“1 次 Dword + 1 次 Ushort2”读取，而是 6 次 1B 类型化
+// buffer_load_format_x idxen（元素索引 6*i+0..5），再由 3 条 v_lshl_or_b32 在寄存器内拼出字节 0..3。
+// 原文（勘误前，保留对照）：uint  b0_3    = SRV370.LoadDword0(rayAtlasCoord); // 字节 0..3
+//                           uint  b4_5    = SRV370.LoadUshort2(rayAtlasCoord); // 字节 4..5
+uint  hitIdx  = rayLinearIdx * 6u;                  // [0x0528..0x0544] v_lshlrev_b32(1) + v_lshl_add_u32(<<2) = 6*i
+float hitDist = SRV371.Load(rayAtlasCoord).x;       // [0x0580] image_load dmask:0x1 (v15)
+uint  b0 = SRV370[hitIdx + 0u], b1 = SRV370[hitIdx + 1u], b2 = SRV370[hitIdx + 2u]; // [0x0554..0x0590] 6 x buffer_load_format_x
+uint  b3 = SRV370[hitIdx + 3u], b4 = SRV370[hitIdx + 4u], b5 = SRV370[hitIdx + 5u]; // b5 (v6) 一直存活到 Stage 4 [0x17454]
+uint  b0_3    = b0 | (b1 << 8) | (b2 << 16) | (b3 << 24); // 字节 0..3   [0x05e0..0x0618] v_lshl_or_b32 x 3
+uint  b4_5    = b4 | (b5 << 8);                           // 字节 4..5（汇编中 b4/b5 按字节独立使用，见下）
+bool  isEmissiveOnly = ((b0_3 & 1u) != 0u);                // [0x05f4] v_and_b32 1 + [0x0620] v_cmpx_eq_u32 0
 bool  isTwoSided     = false;
-bool  isValidHit     = ((b0_3 >> 31) != 0u);
+bool  isValidHit     = ((b0_3 >> 31) != 0u);               // [0x06d8] v_cmp_gt_i32 0, D（仅不透明布局分支内生成）
 
 if (!isEmissiveOnly) {
     // 不透明/漫反射布局：RGB555 反照率 (* 1/31) + 5+5 八面体法线 (* 2/31 - 1) + bit2 双面 + 3-bit 粗糙/次表面 (* 1/7)
-    albedo     = float3(bfe(b0_3, 3, 5), bfe(b0_3, 8, 5), bfe(b0_3, 13, 5)) * (1.0f / 31.0f);
-    hitNormal  = OctDecode5x5(bfe(b0_3, 18, 5), bfe(b0_3, 23, 5));
-    isTwoSided = ((b0_3 & 4u) != 0u); // v33，用于 Stage 3A vs 3B 分流
-    roughSSS   = float(bfe(b0_3, 28, 3)) * (1.0f / 7.0f);
+    // 勘误后的精确位域：bit0=0 | bit1 未名标志 | bit2 双面 | [3..5] 粗糙/次表面 | [6..10] 法线 Y | [11..15] 法线 X
+    //                   | [16..20] / [21..25] / [26..30] RGB555 反照率 | bit31 有效命中
+    // 原文（勘误前，保留对照）：
+    //   albedo     = float3(bfe(b0_3, 3, 5), bfe(b0_3, 8, 5), bfe(b0_3, 13, 5)) * (1.0f / 31.0f);
+    //   hitNormal  = OctDecode5x5(bfe(b0_3, 18, 5), bfe(b0_3, 23, 5));
+    //   roughSSS   = float(bfe(b0_3, 28, 3)) * (1.0f / 7.0f);
+    albedo     = float3(bfe(b0_3, 16, 5), bfe(b0_3, 21, 5), bfe(b0_3, 26, 5)) * (1.0f / 31.0f); // [0x0628..0x067c] 0x3d042108=1/31
+    hitNormal  = OctDecode5x5(bfe(b0_3, 11, 5), bfe(b0_3, 6, 5)); // [0x0664..0x06d0] 0x3d842108=2/31, -1；1-|x|-|y| 折叠 + [0x06f0] rsq 归一化
+    isTwoSided = ((b0_3 & 4u) != 0u); // v33，用于 Stage 3A vs 3B 分流   [0x0648] v_bfe_u32 v33, b0, 2, 1
+    flagBit1   = ((b0_3 & 2u) != 0u); // v19，[0x0640] v_bfe_u32 b0, 1, 1；于 [0x09b8] 生成 s3 掩码（语义未定）
+    roughSSS   = float(bfe(b0_3, 3, 3)) * (1.0f / 7.0f);         // [0x06f8..0x071c] 0x3e124925=1/7
 } else {
     // 纯自发光高动态布局：3 x 10-bit 无符号 FP10 (掩码 0x7fe0 经 v_fma_mix_f32 直接转 FP16/FP32!)
-    emissive   = Unpack3xFP10_ViaFmaMix(b0_3);
+    // 精确位域：[2..11] / [12..21] / [22..31] 分别经 <<3 / >>7 / >>17 对齐到 FP16 的 [5..14]（5e5m）  [0x0740..0x0764]
+    emissive   = Unpack3xFP10_ViaFmaMix(b0_3);                   // [0x07a0..0x07b0] v_fma_mix_f32 x s1（CB +0x08），[0x07b8..0x07c0] 再 x s0（CB +0x724）
+    isValidHit = any(emissive != 0.0f);                          // [0x07c4..0x07e4] 自发光布局以“任一通道非零”判定有效
 }
 // 字节 4..5：13-bit 命中点室内房间/门户 ID（0, 0x1ffd, 0x1ffe, 0x1fff 为室外/特殊哨兵）、水下标志、优先重追踪标志
-uint hitRoomID    = b4_5 & 0x1FFFu;
-bool isUnderwater = ((b4_5 & (1u << 13)) != 0u);
-bool highPrioBit  = ((b4_5 & (1u << 15)) != 0u); // 对应 byte5 bit7 -> 触发 Stage 4 原子优先计数
+// 勘误：13-bit ID 并非 b4_5 & 0x1FFF，而是 b4[0..5] | b5[0..6] << 6；b4 bit6 才是独立标志位（原文误作 bit13，bit13 实属房间号）
+// 原文（勘误前，保留对照）：uint hitRoomID    = b4_5 & 0x1FFFu;
+//                           bool isUnderwater = ((b4_5 & (1u << 13)) != 0u);
+uint hitRoomID    = (b4 & 0x3Fu) | ((b5 & 0x7Fu) << 6);      // [0x07f4..0x0810] v_and 63 / v_lshlrev 6 / v_and_or 0x1fc0；[0x0828..0x0834] 与 0x1ffd、0 比较
+bool isUnderwater = (((b4 >> 6) & 1u) != 0u);                // [0x0800..0x081c] -> s8（[0x083c]）；“水下”语义沿用原文标注，汇编仅证实位置
+bool highPrioBit  = ((b4_5 & (1u << 15)) != 0u); // 对应 byte5 bit7 -> 触发 Stage 4 原子优先计数   [0x17454] v_bfe_u32 v4, v6(b5), 7, 1
 float waterPlaneZ = SRV90[gridIdx];              // -1000.0f 表示无水面哨兵
 ```
 

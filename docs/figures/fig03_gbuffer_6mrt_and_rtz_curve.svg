@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 3 · 6-Surface G-Buffer 位布局与双开方 F0 精度曲线</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">5 张 FP16 压缩 MRT 配 24-bit 八面体法线；双开方编码把 8-bit 精度集中给皮肤/塑料/水面</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="466" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="261" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">6-Surface 压缩 G-Buffer（5 MRT + D/S）</text>
+<text x="64" y="165" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">MRT0</text>
+<rect x="104" y="140" width="260" height="42" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="234.0" y="157" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">R · G · B</text>
+<text x="234.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">反照率 (Albedo)</text>
+<rect x="370" y="140" width="96" height="42" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="418.0" y="157" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">A</text>
+<text x="418.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">模型ID</text>
+<text x="64" y="217" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">MRT1</text>
+<rect x="104" y="192" width="96" height="42" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="152.0" y="209" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">R</text>
+<text x="152.0" y="226" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">光滑度</text>
+<rect x="206" y="192" width="260" height="42" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="336.0" y="209" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">G · B · A</text>
+<text x="336.0" y="226" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">24-bit 八面体法线 (12+12)</text>
+<text x="64" y="269" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">MRT2</text>
+<rect x="104" y="244" width="260" height="42" rx="6" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="234.0" y="261" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">R · G · B</text>
+<text x="234.0" y="278" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">双开方 F0 (电介质精度×3.6)</text>
+<rect x="370" y="244" width="96" height="42" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="418.0" y="261" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">A</text>
+<text x="418.0" y="278" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">扩展</text>
+<text x="64" y="321" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">MRT3</text>
+<rect x="104" y="296" width="88" height="42" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="148.0" y="313" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">R</text>
+<text x="148.0" y="330" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">√视差</text>
+<rect x="198" y="296" width="88" height="42" rx="6" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="242.0" y="313" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">G</text>
+<text x="242.0" y="330" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">湿润</text>
+<rect x="292" y="296" width="180" height="42" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="382.0" y="313" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">B · A</text>
+<text x="382.0" y="330" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">16-bit 实体索引</text>
+<text x="64" y="373" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">MRT4</text>
+<rect x="104" y="348" width="240" height="42" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="224.0" y="365" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#16A34A" text-anchor="middle">R · G (FP16)</text>
+<text x="224.0" y="382" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">屏幕速度矢量 Velocity</text>
+<rect x="350" y="348" width="116" height="42" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="408.0" y="365" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">Depth/Stencil</text>
+<text x="408.0" y="382" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="500" fill="#0F172A" text-anchor="middle">Reverse-Z</text>
+<rect x="46" y="396" width="430" height="22" rx="11.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="261.0" y="410.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">全量 exp mrt0..4 compr (FP16 RTZ) — 仅 8-bit UNORM ROP 下无损还原</text>
+<rect x="514" y="92" width="418" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="723" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">MRT2 双开方 F0 精度放大曲线</text>
+<line x1="576" y1="356.0" x2="896" y2="356.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="576.0" y1="356" x2="576.0" y2="156" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="576" y1="306.0" x2="896" y2="306.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="656.0" y1="356" x2="656.0" y2="156" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="576" y1="256.0" x2="896" y2="256.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="736.0" y1="356" x2="736.0" y2="156" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="576" y1="206.0" x2="896" y2="206.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="816.0" y1="356" x2="816.0" y2="156" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="576" y1="156.0" x2="896" y2="156.0" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="896.0" y1="356" x2="896.0" y2="156" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="576" y="156" width="38.4" height="200" fill="#F5F3FF" opacity="0.85"/>
+<line x1="576.0" y1="356.0" x2="900.8" y2="356.0" stroke="#334155" stroke-width="1.8"/><polygon points="906.0,356.0 898.5,359.6 898.5,352.4" fill="#334155"/>
+<line x1="576.0" y1="356.0" x2="576.0" y2="151.2" stroke="#334155" stroke-width="1.8"/><polygon points="576.0,146.0 579.6,153.5 572.4,153.5" fill="#334155"/>
+<line x1="576" y1="356" x2="896" y2="156" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5,4"/>
+<polyline points="576.0,356.0 579.2,341.8 582.4,335.9 585.6,331.4 588.8,327.6 592.0,324.2 595.2,321.1 598.4,318.2 601.6,315.6 604.8,313.1 608.0,310.7 611.2,308.4 614.4,306.2 617.6,304.1 620.8,302.1 624.0,300.1 627.2,298.2 630.4,296.3 633.6,294.5 636.8,292.8 640.0,291.0 643.2,289.3 646.4,287.6 649.6,286.0 652.8,284.4 656.0,282.8 659.2,281.2 662.4,279.7 665.6,278.2 668.8,276.7 672.0,275.2 675.2,273.7 678.4,272.2 681.6,270.8 684.8,269.4 688.0,268.0 691.2,266.6 694.4,265.2 697.6,263.8 700.8,262.4 704.0,261.0 707.2,259.7 710.4,258.3 713.6,257.0 716.8,255.7 720.0,254.3 723.2,253.0 726.4,251.7 729.6,250.4 732.8,249.1 736.0,247.8 739.2,246.5 742.4,245.2 745.6,243.9 748.8,242.6 752.0,241.3 755.2,240.0 758.4,238.7 761.6,237.4 764.8,236.1 768.0,234.7 771.2,233.4 774.4,232.1 777.6,230.8 780.8,229.5 784.0,228.2 787.2,226.9 790.4,225.5 793.6,224.2 796.8,222.8 800.0,221.5 803.2,220.1 806.4,218.8 809.6,217.4 812.8,216.0 816.0,214.6 819.2,213.2 822.4,211.7 825.6,210.3 828.8,208.8 832.0,207.3 835.2,205.8 838.4,204.2 841.6,202.7 844.8,201.1 848.0,199.4 851.2,197.8 854.4,196.1 857.6,194.3 860.8,192.5 864.0,190.6 867.2,188.7 870.4,186.6 873.6,184.5 876.8,182.2 880.0,179.8 883.2,177.1 886.4,174.1 889.6,170.7 892.8,166.3 896.0,156.0" fill="none" stroke="#7C3AED" stroke-width="3"/>
+<line x1="588.8" y1="356" x2="588.8" y2="327.6" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+<line x1="576" y1="327.6" x2="588.8" y2="327.6" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+<circle cx="588.8" cy="327.6" r="5" fill="#DC2626" stroke="#FFF" stroke-width="1.5"/>
+<rect x="614" y="162" width="198" height="52" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6" filter="url(#sh)"/>
+<text x="713" y="183" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">电介质 F0=0.04 -&gt; y=0.142</text>
+<text x="713" y="203" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#DC2626" text-anchor="middle">8-bit 量化步级 ×3.6 倍</text>
+<line x1="634.0" y1="214.0" x2="593.7" y2="316.7" stroke="#7C3AED" stroke-width="1.7"/><polygon points="591.8,321.6 591.2,313.3 597.9,315.9" fill="#7C3AED"/>
+<text x="736.0" y="380" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">物理反射率 F0 (0.0 -&gt; 1.0)</text>
+<text x="566" y="360" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="600" fill="#64748B" text-anchor="end">0</text>
+<text x="896" y="370" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">1.0</text>
+<text x="566" y="160" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="600" fill="#64748B" text-anchor="end">1.0</text>
+<text x="838" y="316" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#64748B" text-anchor="middle">线性存储</text>
+<text x="745" y="294" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#7C3AED" text-anchor="middle">y = √(1 - √(1 - F0))</text>
+<rect x="550" y="392" width="346" height="22" rx="11.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/><text x="723.0" y="406.78" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#16A34A" text-anchor="middle">逆变换 F0 = 1 - (1 - y²)² 零超越函数还原</text>
+</svg>

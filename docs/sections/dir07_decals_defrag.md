@@ -3,7 +3,7 @@
 本节对 RAGE 9 (GTA VI) 目标目录 `dir07_decals_defrag/` 下的全部 7 个 RDNA2 Wave64 Compute Shader 汇编转储（共计 6,513 条 ISA 指令，全部 `BAD: 0`）进行逐条反编译与伪代码还原：
 
 - **Part I（着色器 1~5，`vfx_triangleClip:CS_DefragHeap_*`）**：完整 100% 逐条还原一整套 GPU 实时无锁堆碎片整理系统（Knuth 边界标记双向堆 + 7-bit ABA 版本号 + 间接句柄表 + 分区最小偏移桶 + 并行二叉树空闲块合并 + 全局/LDS 双模式重定位管线）。
-- **Part II（着色器 6~7，`vfx_proj_decal_vbuffer:CS_ProjDecalResolve_{Scalarized,Vectorized}`）**：逐行结构 diff 精确对比同源双变体（2,529 vs 2,540 insns），完整还原双端 8x8 Tile 调度队列、WQM + `QUAD_PERM` 计算着色器导数守卫、SMEM `K$` 标量化替换 VMEM 机制、两种 RDNA2 Waterfall Loop 形态（含 `Scalarized` 路径中因 `if/else` PHI 溢出的 256-bit `T#` 编译器代码生成现象），以及完整的 V-Buffer 几何重建、磨损裁剪、无切线 Cotangent Frame、四元数部分法线贴合、Toksvig 抗锯齿与 6-RT G-Buffer 合成公式。
+- **Part II（着色器 6~7，`vfx_proj_decal_vbuffer:CS_ProjDecalResolve_{Scalarized,Vectorized}`）**：逐行结构 diff 精确对比同源双变体（2,529 vs 2,540 insns），完整还原双端 8x8 Tile 调度队列、WQM + `QUAD_PERM` 计算着色器导数守卫、SMEM 标量常量缓存（K-Cache）标量化替换 VMEM 机制、两种 RDNA2 Waterfall Loop 形态（含 `Scalarized` 路径中因 `if/else` PHI 溢出的 256-bit `T#` 编译器代码生成现象），以及完整的 V-Buffer 几何重建、磨损裁剪、无切线 Cotangent Frame、四元数部分法线贴合、Toksvig 抗锯齿与 6-RT G-Buffer 合成公式。
 
 ---
 
@@ -1059,8 +1059,8 @@ void CS_DefragHeap_RelocateAllocations(uint tid : SV_GroupIndex, uint3 groupID :
 | 总指令数 | 2,529 | 2,540 | +11 | 总体代码体积几乎持平（13,120B vs 13,152B） |
 | 峰值 VGPR 占用 | `v71` (**72** VGPR) | `v116` (**117** -> 对齐 120) | **+45 VGPR** | RDNA2 每 SIMD32 共 512 Wave64-VGPR：**7 Waves vs 4 Waves (+75% Occupancy!)** |
 | 峰值 SGPR 占用 | `s95` (96 SGPR) | `s83` (84 SGPR) | -12 SGPR | RDNA2 每 Wave 独立 106 SGPR，不限制 Occupancy |
-| `s_buffer_load_dword[x2/x4/x8]` (SMEM `K$`) | **36** (16/5/13/2) | **9** (2/4/2/1) | **-27** | `S` 将所有 `DecalReceiver`/`DecalInstance`/`DecalMaterial` 读迁入 16KB L0 `K$` |
-| `buffer_load_dword[x2/x3/x4]` (VMEM) | **47** (32/5/7/3) | **77** (49/9/13/6) | **+30** | `V` 退回每 Lane 向量访存，带宽与 L0 `V$` 压力激增 |
+| `s_buffer_load_dword[x2/x4/x8]` (SMEM K-Cache) | **36** (16/5/13/2) | **9** (2/4/2/1) | **-27** | `S` 将所有 `DecalReceiver`/`DecalInstance`/`DecalMaterial` 读迁入 16KB L0 标量常量缓存（K-Cache） |
+| `buffer_load_dword[x2/x3/x4]` (VMEM) | **47** (32/5/7/3) | **77** (49/9/13/6) | **+30** | `V` 退回每 Lane 向量访存，带宽与 L0 向量缓存（V-Cache）压力激增 |
 | `s_andn2_wrexec_b64` (1-DW Waterfall) | **37** | **51** | **+14** | `V` 为全部 6 张贴花纹理（含 `sample` / `sample_l` 双支）包裹 14 处额外 Waterfall Loop |
 | `v_cmp_eq_u64` + `s_xor_b64 exec` (8-DW Waterfall) | **16** + **4** | **0** + **0** | **-16 / -4** | `S` 因 Mask 1 分支 PHI 将 256-bit `T#` 溢出到 `v[57:64]` 触发的编译器 8-DW Waterfall 现象（详见 7.3 节） |
 | `v_readfirstlane_b32` | **83** | **52** | -31 | `S` 多出的 32 次恰来自 4 处 8-DW `T#` Waterfall（$4 \times 8 = 32$）与 4 次 Tile Bitmask 标量化 |
@@ -1095,13 +1095,13 @@ void CS_DefragHeap_RelocateAllocations(uint tid : SV_GroupIndex, uint3 groupID :
   - 若 `s0 == s62`（全 Wave 同贴花，Quad 导数完全连续）$\Rightarrow$ 走 `image_sample`（硬件隐式各向异性/三线性 Mip 选择）；
   - 若 `s0 != s62`（Wave 内发生贴花发散或边界裁剪）$\Rightarrow$ 切至 `image_sample_l` 并以显式 `lod = 0.0`（或 `-1.0`）采样，彻底避免跨贴花 UV 跳变导致 Mipmap 崩坏成最高模糊级！
 
-#### 机制 3：SMEM `K$` 标量化替换 VMEM（`Scalarized` 核心加速路径）
+#### 机制 3：SMEM K-Cache 标量化替换 VMEM（`Scalarized` 核心加速路径）
 在 `Scalarized` `1a18..1a80`，Shader 通过 3 次 `v_readlane_b32` 从首个有效像素提取 Wave 统一三元组：
 - `s63 = decalReceiverGroupIdx`（计算 `s30 = s63 * 0x5c0`）
 - `s27 = receiverSlotIdx`（计算槽位位图偏移 `s28 = (s27 << 4) + 0x1c0`）
 - `s9  = layerType`（计算层参数基址 `s71 = s9 * 92`）
 
-随后所有 `DecalReceiver` (`t252`)、`DecalInstance` (`t256`, `s76 = globalDecalIdx * 0x1a4`) 与 `DecalMaterial` (`t254`, `s19 = matID << 5`) 读取全部编译为 **`s_buffer_load_dword / x2 / x4 / x8`**，直接命中 16 KB 标量 L0 `K$`，并且所有 `half2` 偏移解包、图集行列移位都在 SALU 上并行完成，把 30 条昂贵的 `buffer_load` VMEM 与 45 个 VGPR 彻底消除。
+随后所有 `DecalReceiver` (`t252`)、`DecalInstance` (`t256`, `s76 = globalDecalIdx * 0x1a4`) 与 `DecalMaterial` (`t254`, `s19 = matID << 5`) 读取全部编译为 **`s_buffer_load_dword / x2 / x4 / x8`**，直接命中 16 KB 标量 L0 常量缓存（K-Cache），并且所有 `half2` 偏移解包、图集行列移位都在 SALU 上并行完成，把 30 条昂贵的 `buffer_load` VMEM 与 45 个 VGPR 彻底消除。
 
 #### 机制 4：两种 RDNA2 Waterfall Loop 形态与 `Scalarized` 的 256-bit `T#` PHI 溢出实证
 对比两份汇编可以精准观察到 RDNA2 上**两种完全不同的 Waterfall Loop 代码形态**：
@@ -1180,7 +1180,7 @@ void CS_DefragHeap_RelocateAllocations(uint tid : SV_GroupIndex, uint3 groupID :
 | `0x0a0` (`0x028`) | `uav u26` | Structured (`4B`, 4dw) | `g_TileQueue`：双端 Tile 坐标队列 `(tileY << 16) \| tileX`（`-1` 退出） |
 | `0x0c0` (`0x030`) | `uav u24` | `RWTexture2D<float4>` (8dw) | `g_GBuffer_Normal_Trans`：`.rgb = lerp(old, N*0.5+0.5, alphaN)`，`.a *= (1 - alphaN)` |
 | `0x0e0` (`0x038`) | `uav u22` | `RWTexture2D<float4>` (8dw) | `g_GBuffer_SpecularF0`：`.rgb = lerp(old, encF0, alphaAlbedo)`，双开方 F0 编码 |
-| `0x100` (`0x040`) | `uav u23` | `RWTexture2D<float4>` (8dw) | `g_GBuffer_SignedDetail`：`.r` 有符号二次曲线 `2.879521*|x|*x` 按 `(1 - cavityAtten)` 衰减 |
+| `0x100` (`0x040`) | `uav u23` | `RWTexture2D<float4>` (8dw) | `g_GBuffer_SignedDetail`：`.r` 有符号二次曲线 `2.879521*\|x\|*x` 按 `(1 - cavityAtten)` 衰减 |
 | `0x120` (`0x048`) | `uav u25` | `RWTexture2D<float4>` (8dw) | `g_GBuffer_AuxLayer`：`.rgba *= (1 - alphaRoughMetal)`（压制底层次表面/清漆/自发光） |
 | `0x140` (`0x050`) | `uav u21` | `RWTexture2D<float4>` (8dw) | `g_GBuffer_Smooth_OctN`：读 `.gba` 24-bit(12+12) 八面体基底法线；写 `.r = lerp(old, Smoothness, alphaRoughMetal)` |
 | `0x160` (`0x058`) | `uav u20` | `RWTexture2D<float4>` (8dw) | `g_GBuffer_Albedo_MatID`：`.rgb` sRGB Diffuse Albedo (`(1-metallic)*albedo`)，保留 `.a` MaterialID |
@@ -1418,7 +1418,7 @@ void CS_ProjDecalResolve(uint tid : SV_GroupIndex, uint3 groupID : SV_GroupID)
     uint  sSlotIdx    = WaveReadLaneAt(receiverSlotIdx, firstLane); // s27
     uint  sLayerType  = WaveReadLaneAt(layerType,       firstLane); // s9
     float nonLayer1   = (sLayerType != 1u) ? 1.0f : 0.0f;           // s72
-    // SMEM K$ 读取 (s_buffer_load_dwordx4 / dword):
+    // SMEM K-Cache 读取 (s_buffer_load_dwordx4 / dword):
     uint4 slotMask    = g_DecalReceiverBuffer[sRecvGrp].PerSlotDecalMask[sSlotIdx]; // s[20:23]
     uint  decalBase   = g_DecalReceiverBuffer[sRecvGrp].DecalBaseIdx;               // s64
     uint4 activeMask  = tileDecalMask & slotMask; // 全在 SGPR 中位与!
@@ -1458,7 +1458,7 @@ void CS_ProjDecalResolve(uint tid : SV_GroupIndex, uint3 groupID : SV_GroupID)
             // 在 V 路径中: 全部 6 次纹理采样均走 1-DW v_readfirstlane + s_andn2_wrexec_b64 Waterfall!
 
 #if SCALARIZED
-            uint gDecalIdx = localDecalIdx + decalBase;  // SALU * 0x1a4 -> 全程 s_buffer_load (SMEM K$)!
+            uint gDecalIdx = localDecalIdx + decalBase;  // SALU * 0x1a4 -> 全程 s_buffer_load (SMEM K-Cache)!
 #else
             uint gDecalIdx = localDecalIdx + decalBase;  // VALU idxen -> 全程 buffer_load (VMEM)!
 #endif
