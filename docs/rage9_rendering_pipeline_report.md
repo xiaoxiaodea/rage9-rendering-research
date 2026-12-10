@@ -22,6 +22,7 @@
 13. [实机 17 个代表性 RAGE 9 着色器 RDNA2 指令级性能画像总表](#13-实机-17-个代表性-rage-9-着色器-rdna2-指令级性能画像总表)
 14. [总结与行业横向对标](#14-总结与行业横向对标)
 15. [全方向 54 枚核心着色器逐条 RDNA2 汇编反编译与实机纠偏总索引（卷二直达）](#15-全方向-54-枚核心着色器逐条-rdna2-汇编反编译与实机纠偏总索引卷二直达)
+16. [卷三全盲区补全与主机暗物质全栈反编译索引（Part IX – XVI 直达）](#16-卷三全盲区补全与主机暗物质全栈反编译索引part-ix--xvi-直达)
 
 ---
 
@@ -470,3 +471,22 @@ GTA VI 的佛罗里达/迈阿密（Leonida）地形遍布大洋、运河、红�
 | **Part VI · 微光学 PBR/SSS/唇** | 6 核 / 18,374 指令 | 夫琅禾费 13 级次 `sinc^2` 衍射 + 7-高斯 CIE XYZ；Belcour & Barla (2017) 薄膜虹彩；`n=1.5` 玻璃微珠逆反射 + 载具车灯虚拟光源；Deliot & Belcour (2023) 无 LUT Probit + Quad-DPP 三平面闪片；零 `exp` Cardano SSS + `R10G10B10_FLOAT_U2`；`CS_ComputeStickyLips` 奇偶中值与 0.6/-0.4 非对称拉合 | [Part VI](./rage9_rdna2_decompilation_atlas.md#L6226-L7576) |
 | **Part VII · 贴花 & DefragHeap** | 7 核 / 6,513 指令 | Knuth 双向边界标记无锁 GPU 堆（魔数 `0xF0070000` / `0x010CA7E0`、7-bit ABA、Footer 无锁切分、1024 线程 $O(\log_2 N)$ LDS 二叉树合并）；双端 8×8 Tile 队列贴花（`Scalarized` 降 VGPR 117->72、占用率 +75%，并检出编译器 256-bit `T#` PHI 溢出 Waterfall） | [Part VII](./rage9_rdna2_decompilation_atlas.md#L7577-L9273) |
 | **Part VIII · 水体/大气/后处理** | 12 核 / 5,333 指令 | `[X:10\|Y:10\|Val:12]` 稀疏河流池与双层反量化 4×4 三次样条；44 B FP16 三棱柱 IEEE-754 符号位 AND 求交半沉水遮罩；Froxel 1 Hero + 4 CDF 光源采样；16+16 定点（×512）无争用双边曝光；TAA2 H-K 感知亮度 $L^{**}$ + EntityMask `(mask&23)==16`；ACES 1.3 + 自研 BT.2100 ICtCp 感知色度窗口增强 | [Part VIII](./rage9_rdna2_decompilation_atlas.md#L9274-L11005) |
+
+---
+
+## 16. 卷三全盲区补全与主机暗物质全栈反编译索引（Part IX – XVI 直达）
+
+为将全引擎渲染与 GPU 仿真覆盖度推至 **95%+ 穷尽级深广度**，第二期续编新增 **8 大高价值方向、78 枚零售核心着色器（68 枚自 `shaders.rpf` + 10 枚直切自 `game_scarlett_master.exe`，计 120,499 条原生 `gfx1013` 指令、1,988 字节常量池、0 坏字）** 及主机底层暗物质全栈协议对账，与卷二合体总规模达 **132 枚着色器 / 197,156 条指令 / 0 坏字**：
+
+- **卷三全本**：[rage9_rdna2_decompilation_atlas_vol3.md](./rage9_rdna2_decompilation_atlas_vol3.md)（9,647 行 / 724 KB）
+
+| 卷三分部 | 覆盖着色器与指令规模 | 逐条 RDNA2 反编译实测核心成果与重大发现 | 直达行号链接 |
+|---|---|---|---|
+| **Part IX · 体积云 & 局域光散射** | 7 核 / 12,696 指令 | 588 B 三段常量池全破译；Mie 宝光 (`[0°,20°]`) / 云虹 (`[30°,60°]`) 2D LUT + 16 源云内闪电；3 参数分段线性云密度阴影；聚光灯双不连续区间局域光步进 + Girard 立体角 + 移动光体积运动矢量；热浪世界锁球面角折射反向修正 TAA 速度 | [Part IX](./rage9_rdna2_decompilation_atlas_vol3.md#L123-L945) |
+| **Part X · 浅水 HLL & 44B 水面图元** | 11 核 / 10,092 指令 | 纠偏 `CS_SweepX/Y` 为 1D 守恒有限体积 HLL Riemann（LeVeque 涨落形式，`g=9.8`）+ Müller 深水 CFL 钳位；`CS_SurfacePrimitivesOptimized` 11 层海洋位移栈（4 组 Hex-Tiling + **30.72 km × 34.82 km** 世界边界）直出 **44 B 2.5D 三棱柱** 与卷二水下遮罩 100% 闭环 | [Part X](./rage9_rdna2_decompilation_atlas_vol3.md#L946-L2280) |
+| **Part XI · 风场/液体轨迹/灼烧** | 10 核 / 14,965 指令 | `WindNew` 多级联 3D 风场 + 涡度约束 + **6 类空气动力学尾流**（796 B 含旋翼 $1-r^3$ 翼尖涡环）；纠偏 `firevbuffer` 为延迟实体焦化 V-Buffer（复用 48 B 六轴火焰椭球 + 随机三平面 Hex-Tiling）；8 骨骼蒙皮身体流动血迹（$g=9.80665$ + 3×3 伴随求逆 + 入水 2× 冲刷 + 对接 `DefragHeap` + LDS 双调排序） | [Part XI](./rage9_rdna2_decompilation_atlas_vol3.md#L2281-L4195) |
+| **Part XII · 阴影/水面降噪/探针巨核** | 8 核 / 51,088 指令 | 破案 78.3 KB `CS_TemporalResolve2_Water` **90.5% 代码系编译器 85 份 4 叉树尾部克隆**（真实核心为波面法线感知最佳反射搜索）；纠偏 `CS_ShadowRenderTiledCascades` 为延迟阴影接收核（12-Tap 同心环 PCSS）；发丝双抖动 6 步屏幕阴影；32-bit Signed-RGBE；95.6 KB `CS_Primary_Shade` 消费卷二 6 B Surfel | [Part XII](./rage9_rdna2_decompilation_atlas_vol3.md#L4196-L5316) |
+| **Part XIII · 毛发动力学 & 面部 HSS** | 11 核 / 9,394 指令 | 零 LDS 单波 Wave32 `v_readlane` DFTL 发丝求解器 + 水/气双流体 XPBD 与 6 类 CCD 碰撞体；`smh_gen_16` 512 B `64×float2` 表 + 并行输运双四元数蒙皮 (DQ-PTS)；O(1) 无邻接表面部动态法线重构；单原子 16-bit 面积应变皱纹累加；HSS 表情张量提取 | [Part XIII](./rage9_rdna2_decompilation_atlas_vol3.md#L5317-L6134) |
+| **Part XIV · OIT/景深 & GPU 深度学习** | 16 核 / 6,833 指令 | **实锤 `compute_graph_ops` 为 RAGE 9 原生 GPU FP16 深度学习张量引擎**（`64×64×64` 16 KB LDS 分块 GEMM + Split-K + `-10.0h` SiLU + 原地 U8 量化 + Tie-Breaking Top-K）；2-Layer `RGB655` 彩色透射 OIT + 6-Mip SPD 折射预滤波；DOFAware 双矩防污染时域解析；436 B 49-Tap 变形散景核；四叉树镜头光晕 | [Part XIV](./rage9_rdna2_decompilation_atlas_vol3.md#L6135-L7947) |
+| **Part XV · 眼球 PBR & 原生 MS/MSNC** | 5 核 / 15,295 指令 | 揭秘 128T 原生 Mesh Shader 零 LDS 零三角形剔除模型（`MS_` `cb500 bit28` Bindless 间接表 vs `MSNC_` No-Cull 镜像直通 + LBS/DQS 双模蒙皮 + ID 59 第一人称隐头）；5 重眼球照膜（Tapetum Lucidum）物种光谱 LUT 逆反射 + 泪膜干涉；纠偏 `BLURTRANSMISSION` 为 WRS 透射缓存采样；双 IOR 清漆各向异性 | [Part XV](./rage9_rdna2_decompilation_atlas_vol3.md#L7948-L8881) |
+| **Part XVI · 主机侧暗物质全栈闭环** | 10 EXE 核 + 主机栈 | EXE 10 核定性为拉取式平直纯色/着色器清除管线；**AMD FidelityFX 4.1.1 (`FSR4_Int8`)** 29 核 / 27,271 条 INT8 点积与 89 条零周期半字交换 `v_dot4_i32_i8`；`D3D12X` Slot 71-74 无 Fence 多队列同步；硬件 `BCPack` 12/16 通道 rANS + 256 块历史字典；121 GiB BVH4 与卷二 `sr_tracing` 4,608 B 旋转 LUT & 负偏移父指针逐比特闭环 | [Part XVI](./rage9_rdna2_decompilation_atlas_vol3.md#L8882-L9647) |
