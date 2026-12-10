@@ -822,6 +822,8 @@ pageIdx = WaveReadLaneFirst(pageIdx);
 
 ## 7. Shader #7：78 KB 水面反射第二阶段时域解析巨核剖析（CFG 指数爆炸实证 + 真实核心还原）
 
+![图 12 · 编译器 85× 克隆奇观与 TAA2 视觉感知抗鬼影机制](../figures/fig12_shadows_water_clone_and_taa2.svg)
+
 - **文件**：`sr_denoising_CS_TemporalResolve2_Water_357e0818_Wrapped.asm`
 - **规格**：Wave64 | **16,774 条指令** | **78,276 B (`0x0000..0x131bc`)** | **64 B 常量池** | 8 个回边循环 | 17 项资源 | **93.1% 16-insn 重复率**
 
@@ -931,6 +933,8 @@ for (int i = 0; i < 4; ++i) {
 ---
 
 ## 8. Shader #8：95.6 KB 世界空间 GI 探针主射线着光巨兽核（全量解剖）
+
+![图 16 · 内联光追分桶管线与 6 字节紧凑 Surfel 位布局](../figures/fig16_rt_vbuffer_binning_and_6b_surfel.svg)
 
 - **文件**：`indirect_light_probes_CS_Primary_Shade_e186f854_Wrapped.asm`
 - **规格**：Wave32 | **17,365 条指令** | **95,384 B (`0x00000..0x17494`)** | **32 B 常量池** | **40 个回边循环** | **75 项资源** | **46.7% 16-insn 重复率**

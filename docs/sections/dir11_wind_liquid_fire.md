@@ -31,6 +31,8 @@
 
 ## 1. 系统架构与精确 GPU 数据结构还原
 
+![图 10 · 开放世界两大 GPU 物理仿真：气动风场与蒙皮流动液体](../figures/fig10_wind_aerowakes_and_liquid_trail.svg)
+
 RAGE 9 的 `WindNew` 系统采用**相机跟随式多级联 3D 欧拉网格（Clipmap / Cascaded 3D Eulerian Grid）**，父级联覆盖宏大开放世界风场与地形绕流，子级联以 **1:4 空间分辨率比例**（每父体素对应子级联 4×4×4 = 64 个精细体素）提供高密度局部涡流、建筑遮挡与载具/直升机尾流交互。四条核心计算管线闭环如下：
 
 1. **`CS_GenerateBoundaryIndirectionPerCell`**：为当前级联每个体素预先生成最多 4 个重叠建筑/室内遮挡体积的 8-bit 间接表（供后续边界体素化 Pass 写入 3D 遮挡位场 `t157` / `u13`）。
@@ -675,6 +677,8 @@ void CS_ApplyAeroWakesToWindField(uint3 gid : SV_GroupID, uint3 tid : SV_GroupTh
 # Part II：地表持久轨迹金字塔（`trailmapCompute`，着色器 5）
 
 ## 6. 着色器 5：`trailmapCompute:CS_TrailMapBlitBlurCombineFade_indirect`（458 insns，100% 逐条还原）
+
+![图 21 · 非对称火焰灼烧椭球与 9-Tap 硬件双线性轨迹模糊](../figures/fig21_fire_charring_and_trailmap_blur.svg)
 
 - **文件**：`trailmapCompute_CS_TrailMapBlitBlurCombineFade_indirect_fc1ccaca_Wrapped.asm`
 - **线程组**：`[numthreads(8, 8, 1)]`（Wave64，间接派发，仅刷新包含活跃车辙/足迹的脏 Tile）

@@ -104,6 +104,8 @@ RAGE 9 的 **SMH（Strand-based / Simulation Mesh Hair）** 系统放弃了传�
 
 ## 1. `smh_draw_64:CS_VisHair_969c6f85_Wrapped`（580 条指令 — 100% 逐条还原）
 
+![图 6 · 为什么 SMH 毛发要用 580 指令 Compute 软件细丝光栅化](../figures/fig06_smh_hair_raster_vs_quad_overdraw.svg)
+
 ### 1.1 元信息与资源绑定表
 
 - **着色器名称**：`smh_draw_64:CS_VisHair_969c6f85_Wrapped`
@@ -460,6 +462,8 @@ uint2 PS_HairStrandVBuffer(
 ---
 
 ## 3. `CS_ResolveToGBufferTiled_0`（1,647 insns）vs `Tiled_7`（2,466 insns）逐块对比与 8 档分桶揭秘
+
+![图 15 · SMH 毛发 3-bit 特征分桶与零拓扑原地断发机制](../figures/fig15_smh_3bit_bins_and_decal_cut.svg)
 
 ### 3.1 核心发现：0~7 八档的精确含义 = 3-bit 正交特性分桶掩码（`0b000` .. `0b111`）
 

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 23 · 2-Layer RGB655 彩色透射 OIT 与 49-Tap 变形散景核</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">Part XIV 章节图解：左为无链表定长彩色吸收 OIT；右为 436 B 常量池精确还原的 3 环电影散景</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="250" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">alphaResolve：定长 2 层 RGB655 有色透射 OIT</text>
+<rect x="56" y="152" width="86" height="86" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.6"/>
+<text x="99" y="199" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">不透明底色</text>
+<line x1="144.0" y1="195.0" x2="168.8" y2="195.0" stroke="#334155" stroke-width="2.0"/><polygon points="174.0,195.0 166.5,198.6 166.5,191.4" fill="#334155"/>
+<rect x="176" y="144" width="96" height="102" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+<text x="224" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#2563EB" text-anchor="middle">Layer 1</text>
+<text x="224" y="198" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">较远透明面</text>
+<text x="224" y="218" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="700" fill="#2563EB" text-anchor="middle">× RGB655 滤光</text>
+<line x1="274.0" y1="195.0" x2="298.8" y2="195.0" stroke="#2563EB" stroke-width="2.0"/><polygon points="304.0,195.0 296.5,198.6 296.5,191.4" fill="#2563EB"/>
+<rect x="306" y="144" width="96" height="102" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<text x="354" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#D97706" text-anchor="middle">Layer 0</text>
+<text x="354" y="198" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">较近透明面</text>
+<text x="354" y="218" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="700" fill="#D97706" text-anchor="middle">× RGB655 滤光</text>
+<line x1="404.0" y1="195.0" x2="440.4" y2="195.0" stroke="#D97706" stroke-width="2.2"/><polygon points="446.0,195.0 438.0,198.8 438.0,191.2" fill="#D97706"/>
+<text x="438" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#16A34A" text-anchor="middle">输出</text>
+<text x="250" y="282" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">单个 64-bit K-Buffer 节点位布局（无指针链表）</text>
+<rect x="54" y="294" width="98.0" height="40" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="103.0" y="318" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">FP16 R</text>
+<rect x="152.0" y="294" width="98.0" height="40" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="201.0" y="318" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#16A34A" text-anchor="middle">FP16 G</text>
+<rect x="250.0" y="294" width="98.0" height="40" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="299.0" y="318" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">FP16 B</text>
+<rect x="348.0" y="294" width="36.75" height="40" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="366.375" y="318" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9" font-weight="700" fill="#7C3AED" text-anchor="middle">T_r</text>
+<rect x="384.75" y="294" width="30.625" height="40" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="400.0625" y="318" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9" font-weight="700" fill="#0D9488" text-anchor="middle">T_g</text>
+<rect x="415.375" y="294" width="30.625" height="40" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="430.6875" y="318" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9" font-weight="700" fill="#D97706" text-anchor="middle">T_b</text>
+<rect x="54" y="354" width="392" height="26" rx="13.0" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="250.0" y="370.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">非单通道 Alpha！RGB 独立透射率支持真实有色玻璃吸光</text>
+<text x="250" y="404" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">配套单 Pass 6-Mip SPD 折射预滤波 + 剔除折射面前景遮挡</text>
+<rect x="488" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="710" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">DepthOfField：436 B 常量池 49-Tap 变形散景核</text>
+<ellipse cx="668" cy="250" rx="27.3" ry="34.0" fill="none" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="3,2"/>
+<ellipse cx="668" cy="250" rx="54.7" ry="68.0" fill="none" stroke="#5EEAD4" stroke-width="1.4" stroke-dasharray="3,2"/>
+<ellipse cx="668" cy="250" rx="82.0" ry="102.0" fill="none" stroke="#FCD34D" stroke-width="1.4" stroke-dasharray="3,2"/>
+<circle cx="668" cy="250" r="4.5" fill="#DC2626"/>
+<circle cx="695.3" cy="250.0" r="4" fill="#2563EB"/>
+<circle cx="687.3" cy="274.0" r="4" fill="#2563EB"/>
+<circle cx="668.0" cy="284.0" r="4" fill="#2563EB"/>
+<circle cx="648.7" cy="274.0" r="4" fill="#2563EB"/>
+<circle cx="640.7" cy="250.0" r="4" fill="#2563EB"/>
+<circle cx="648.7" cy="226.0" r="4" fill="#2563EB"/>
+<circle cx="668.0" cy="216.0" r="4" fill="#2563EB"/>
+<circle cx="687.3" cy="226.0" r="4" fill="#2563EB"/>
+<circle cx="722.7" cy="250.0" r="3.6" fill="#0D9488"/>
+<circle cx="718.5" cy="276.0" r="3.6" fill="#0D9488"/>
+<circle cx="706.7" cy="298.1" r="3.6" fill="#0D9488"/>
+<circle cx="688.9" cy="312.8" r="3.6" fill="#0D9488"/>
+<circle cx="668.0" cy="318.0" r="3.6" fill="#0D9488"/>
+<circle cx="647.1" cy="312.8" r="3.6" fill="#0D9488"/>
+<circle cx="629.3" cy="298.1" r="3.6" fill="#0D9488"/>
+<circle cx="617.5" cy="276.0" r="3.6" fill="#0D9488"/>
+<circle cx="613.3" cy="250.0" r="3.6" fill="#0D9488"/>
+<circle cx="617.5" cy="224.0" r="3.6" fill="#0D9488"/>
+<circle cx="629.3" cy="201.9" r="3.6" fill="#0D9488"/>
+<circle cx="647.1" cy="187.2" r="3.6" fill="#0D9488"/>
+<circle cx="668.0" cy="182.0" r="3.6" fill="#0D9488"/>
+<circle cx="688.9" cy="187.2" r="3.6" fill="#0D9488"/>
+<circle cx="706.7" cy="201.9" r="3.6" fill="#0D9488"/>
+<circle cx="718.5" cy="224.0" r="3.6" fill="#0D9488"/>
+<circle cx="750.0" cy="250.0" r="3.2" fill="#D97706"/>
+<circle cx="747.2" cy="276.4" r="3.2" fill="#D97706"/>
+<circle cx="739.0" cy="301.0" r="3.2" fill="#D97706"/>
+<circle cx="726.0" cy="322.1" r="3.2" fill="#D97706"/>
+<circle cx="709.0" cy="338.3" r="3.2" fill="#D97706"/>
+<circle cx="689.2" cy="348.5" r="3.2" fill="#D97706"/>
+<circle cx="668.0" cy="352.0" r="3.2" fill="#D97706"/>
+<circle cx="646.8" cy="348.5" r="3.2" fill="#D97706"/>
+<circle cx="627.0" cy="338.3" r="3.2" fill="#D97706"/>
+<circle cx="610.0" cy="322.1" r="3.2" fill="#D97706"/>
+<circle cx="597.0" cy="301.0" r="3.2" fill="#D97706"/>
+<circle cx="588.8" cy="276.4" r="3.2" fill="#D97706"/>
+<circle cx="586.0" cy="250.0" r="3.2" fill="#D97706"/>
+<circle cx="588.8" cy="223.6" r="3.2" fill="#D97706"/>
+<circle cx="597.0" cy="199.0" r="3.2" fill="#D97706"/>
+<circle cx="610.0" cy="177.9" r="3.2" fill="#D97706"/>
+<circle cx="627.0" cy="161.7" r="3.2" fill="#D97706"/>
+<circle cx="646.8" cy="151.5" r="3.2" fill="#D97706"/>
+<circle cx="668.0" cy="148.0" r="3.2" fill="#D97706"/>
+<circle cx="689.2" cy="151.5" r="3.2" fill="#D97706"/>
+<circle cx="709.0" cy="161.7" r="3.2" fill="#D97706"/>
+<circle cx="726.0" cy="177.9" r="3.2" fill="#D97706"/>
+<circle cx="739.0" cy="199.0" r="3.2" fill="#D97706"/>
+<circle cx="747.2" cy="223.6" r="3.2" fill="#D97706"/>
+<rect x="782" y="162" width="130" height="24" rx="12.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/><text x="847.0" y="177.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">Ring 0: 1 点 (中心)</text>
+<rect x="782" y="198" width="130" height="24" rx="12.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="847.0" y="213.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">Ring 1: 8 点 (45°)</text>
+<rect x="782" y="234" width="130" height="24" rx="12.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="847.0" y="249.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#0D9488" text-anchor="middle">Ring 2: 16 点 (22.5°)</text>
+<rect x="782" y="270" width="130" height="24" rx="12.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="847.0" y="285.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">Ring 3: 24 点 (15°)</text>
+<rect x="782" y="308" width="130" height="46" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="847" y="327" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">X 轴乘变形比</text>
+<text x="847" y="344" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#0F172A" text-anchor="middle">电影椭圆散景</text>
+<text x="710" y="396" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#64748B" text-anchor="middle">1 + 8 + 16 + 24 = 49-Tap 离线烘焙点阵 + Scatter-as-Gather 防溢漏</text>
+</svg>

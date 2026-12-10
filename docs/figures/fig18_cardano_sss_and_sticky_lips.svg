@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 18 · 零 exp Cardano 皮肤次表面散射与粘连嘴唇形变</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">Part VI 章节图解：左为 RGB 穿透半径重要性采样；右为说话张闭嘴时的非对称唇部黏连拉丝</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="250" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">皮肤方差缩减 SSS：零 exp Cardano 重要性采样</text>
+<circle cx="200" cy="250" r="94" fill="#FEE2E2" fill-opacity="0.55" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,3"/>
+<circle cx="200" cy="250" r="60" fill="#DCFCE7" fill-opacity="0.65" stroke="#16A34A" stroke-width="2"/>
+<circle cx="200" cy="250" r="30" fill="#DBEAFE" fill-opacity="0.75" stroke="#2563EB" stroke-width="2"/>
+<circle cx="200" cy="250" r="5" fill="#0F172A"/>
+<circle cx="220.7" cy="257.5" r="3.5" fill="#D97706" stroke="#FFF" stroke-width="1"/>
+<circle cx="167.8" cy="277.0" r="3.5" fill="#D97706" stroke="#FFF" stroke-width="1"/>
+<circle cx="191.0" cy="198.8" r="3.5" fill="#D97706" stroke="#FFF" stroke-width="1"/>
+<circle cx="241.3" cy="309.0" r="3.5" fill="#D97706" stroke="#FFF" stroke-width="1"/>
+<circle cx="122.7" cy="229.3" r="3.5" fill="#D97706" stroke="#FFF" stroke-width="1"/>
+<circle cx="248.1" cy="201.9" r="3.5" fill="#D97706" stroke="#FFF" stroke-width="1"/>
+<circle cx="197.0" cy="283.9" r="3.5" fill="#D97706" stroke="#FFF" stroke-width="1"/>
+<rect x="318" y="174" width="134" height="24" rx="12.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/><text x="385.0" y="189.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="middle">R 通道: 穿透最远</text>
+<rect x="318" y="210" width="134" height="24" rx="12.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/><text x="385.0" y="225.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#16A34A" text-anchor="middle">G 通道: 中距散射</text>
+<rect x="318" y="246" width="134" height="24" rx="12.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="385.0" y="261.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">B 通道: 浅层散射</text>
+<rect x="318" y="286" width="134" height="42" rx="21.0" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="385.0" y="310.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">4×4 / 2×2 瓦片剔除</text>
+<rect x="48" y="366" width="404" height="24" rx="12.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="250.0" y="381.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">逆 CDF 解析三次方根 · 零 exp 雅可比 + 连续 Mip 方差缩减</text>
+<text x="250" y="408" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="600" fill="#64748B" text-anchor="middle">漫反射辐照度编码：自定义 R10G10B10_FLOAT_U2 (5e5m)</text>
+<rect x="488" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="710" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">CS_ComputeStickyLips：上下唇非对称黏滞拉合</text>
+<path d="M 540 202 Q 625 166 710 186 Q 795 166 880 202 Q 795 218 710 214 Q 625 218 540 202 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+<path d="M 540 278 Q 625 262 710 266 Q 795 262 880 278 Q 795 316 710 318 Q 625 316 540 278 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.2"/>
+<line x1="665" y1="214" x2="665" y2="266" stroke="#D97706" stroke-width="2.2" stroke-dasharray="3,2"/>
+<line x1="695" y1="214" x2="695" y2="266" stroke="#D97706" stroke-width="2.2" stroke-dasharray="3,2"/>
+<line x1="725" y1="214" x2="725" y2="266" stroke="#D97706" stroke-width="2.2" stroke-dasharray="3,2"/>
+<line x1="755" y1="214" x2="755" y2="266" stroke="#D97706" stroke-width="2.2" stroke-dasharray="3,2"/>
+<line x1="610.0" y1="214.0" x2="610.0" y2="232.4" stroke="#DC2626" stroke-width="2.5"/><polygon points="610.0,238.0 606.2,230.0 613.8,230.0" fill="#DC2626"/>
+<text x="564" y="234" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#DC2626" text-anchor="middle">上唇 -0.4</text>
+<line x1="810.0" y1="266.0" x2="810.0" y2="237.6" stroke="#2563EB" stroke-width="2.5"/><polygon points="810.0,232.0 813.8,240.0 806.2,240.0" fill="#2563EB"/>
+<text x="856" y="250" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">下唇 +0.6</text>
+<rect x="652" y="230" width="116" height="22" rx="11.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="710.0" y="244.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">距离 d &lt; 吸附阈值</text>
+<rect x="512" y="344" width="194" height="26" rx="13.0" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/><text x="609.0" y="360.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">5×Wave32 零 LDS 奇偶中值滤波</text>
+<rect x="716" y="344" width="192" height="26" rx="13.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="812.0" y="360.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">2-环平滑斜坡 (0.4 / 0.15)</text>
+<text x="710" y="396" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">超 2× 阈值时按时间预算自然拉断 · 写回 24-24-16 压缩顶点</text>
+</svg>

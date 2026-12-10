@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 14 · 512 B 光源 11 平面裁剪与零原子稀疏聚类</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">Part II 章节图解：无阴影贴图雕刻任意光形，并用位掩码压包彻底免去全局原子写竞争</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="250" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">512 B 光源：最多 11 个自由光形裁剪平面</text>
+<circle cx="250" cy="154" r="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+<circle cx="250" cy="154" r="5" fill="#D97706"/>
+<polygon points="250,168 78,348 422,348" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="250,168 158,348 342,348" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<line x1="184" y1="216" x2="122" y2="338" stroke="#DC2626" stroke-width="3.2"/>
+<line x1="316" y1="216" x2="378" y2="338" stroke="#DC2626" stroke-width="3.2"/>
+<rect x="218" y="266" width="64" height="46" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="250" y="286" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#7C3AED" text-anchor="middle">bit27</text>
+<text x="250" y="302" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#7C3AED" text-anchor="middle">反转挖空</text>
+<text x="108" y="272" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#DC2626" text-anchor="middle">裁剪面 k</text>
+<text x="392" y="272" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#DC2626" text-anchor="middle">裁剪面 k+1</text>
+<rect x="54" y="366" width="392" height="24" rx="12.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="250.0" y="381.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">+0x90..+0x1EF 存 11 × 32 B 局部平面 · 无需阴影贴图雕出光束</text>
+<text x="250" y="408" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">门缝光 / 百叶窗 / 车灯截止线全靠解析平面裁剪实现</text>
+<rect x="488" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="710" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">零原子计数器稀疏 3D 光源聚类写入</text>
+<text x="710" y="152" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">1. Wave64 细筛出 248 盏光源命中位图</text>
+<rect x="516" y="164" width="44" height="36" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="538" y="180" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">W0</text>
+<text x="538" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="600" fill="#2563EB" text-anchor="middle">非0</text>
+<rect x="564" y="164" width="44" height="36" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="586" y="180" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">W1</text>
+<text x="586" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="600" fill="#64748B" text-anchor="middle">0</text>
+<rect x="612" y="164" width="44" height="36" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="634" y="180" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">W2</text>
+<text x="634" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="600" fill="#2563EB" text-anchor="middle">非0</text>
+<rect x="660" y="164" width="44" height="36" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="682" y="180" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">W3</text>
+<text x="682" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="600" fill="#64748B" text-anchor="middle">0</text>
+<rect x="708" y="164" width="44" height="36" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="730" y="180" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">W4</text>
+<text x="730" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="600" fill="#64748B" text-anchor="middle">0</text>
+<rect x="756" y="164" width="44" height="36" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="778" y="180" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">W5</text>
+<text x="778" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="600" fill="#2563EB" text-anchor="middle">非0</text>
+<rect x="804" y="164" width="44" height="36" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="826" y="180" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">W6</text>
+<text x="826" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="600" fill="#64748B" text-anchor="middle">0</text>
+<rect x="852" y="164" width="44" height="36" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="874" y="180" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">W7</text>
+<text x="874" y="194" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="9.5" font-weight="600" fill="#64748B" text-anchor="middle">0</text>
+<line x1="710.0" y1="206.0" x2="710.0" y2="232.4" stroke="#0D9488" stroke-width="2.2"/><polygon points="710.0,238.0 706.2,230.0 713.8,230.0" fill="#0D9488"/>
+<rect x="562" y="212" width="134" height="20" rx="10.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="629.0" y="225.42" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9.5" font-weight="700" fill="#0D9488" text-anchor="middle">v_alignbyte(3) 左移</text>
+<text x="710" y="256" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">2. Word 0 低字节嵌入非零字掩码，仅写非零块</text>
+<rect x="522" y="268" width="132" height="48" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" filter="url(#sh)"/>
+<text x="588" y="288" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">Header (8-bit)</text>
+<text x="588" y="306" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9.5" font-weight="600" fill="#0F172A" text-anchor="middle">Portal(1b)+Mask(7b)</text>
+<rect x="664" y="268" width="76" height="48" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<text x="702" y="296" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">W0 (24b)</text>
+<rect x="746" y="268" width="76" height="48" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<text x="784" y="296" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">W2 (32b)</text>
+<rect x="828" y="268" width="76" height="48" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<text x="866" y="296" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">W5 (32b)</text>
+<rect x="516" y="342" width="388" height="28" rx="14.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/><text x="710.0" y="359.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#16A34A" text-anchor="middle">跳过 5 个全零字 · 全程 0 次 InterlockedAdd 原子竞争</text>
+<text x="710" y="396" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">4×4×4 Morton 超级单元协作粗筛 -&gt; Ballot 标量精筛</text>
+</svg>

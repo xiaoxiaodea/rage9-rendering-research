@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 15 · SMH 毛发 3-bit 特征分桶与零拓扑原地断发机制</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">Part III 章节图解：打破 8 档质量误解，揭示实时火烧/贴花剪发无需重建索引缓冲的黑科技</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="250" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Tiled_0..7 真相：3 个正交特性的 3-bit 分桶</text>
+<rect x="50" y="140" width="126" height="48" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="113" y="160" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="middle">Bit 0 (A)</text>
+<text x="113" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">火焰烧焦体素</text>
+<rect x="186" y="140" width="126" height="48" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="249" y="160" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">Bit 1 (B)</text>
+<text x="249" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">投射毛发贴花</text>
+<rect x="322" y="140" width="126" height="48" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="385" y="160" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">Bit 2 (C)</text>
+<text x="385" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">G-Buf 软混合</text>
+<rect x="50" y="216" width="94" height="60" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6" filter="url(#sh)"/>
+<text x="97" y="236" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#16A34A" text-anchor="middle">Tiled_0</text>
+<text x="97" y="252" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">000</text>
+<text x="97" y="268" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#0F172A" text-anchor="middle">纯毛发硬写</text>
+<rect x="152" y="216" width="94" height="60" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="199" y="236" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Tiled_1</text>
+<text x="199" y="252" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">001</text>
+<text x="199" y="268" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#0F172A" text-anchor="middle">+火焰</text>
+<rect x="254" y="216" width="94" height="60" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="301" y="236" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Tiled_2</text>
+<text x="301" y="252" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">010</text>
+<text x="301" y="268" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#0F172A" text-anchor="middle">+贴花</text>
+<rect x="356" y="216" width="94" height="60" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="403" y="236" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Tiled_3</text>
+<text x="403" y="252" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">011</text>
+<text x="403" y="268" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#0F172A" text-anchor="middle">火+贴</text>
+<rect x="50" y="288" width="94" height="60" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="97" y="308" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Tiled_4</text>
+<text x="97" y="324" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">100</text>
+<text x="97" y="340" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#0F172A" text-anchor="middle">+软混</text>
+<rect x="152" y="288" width="94" height="60" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="199" y="308" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Tiled_5</text>
+<text x="199" y="324" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">101</text>
+<text x="199" y="340" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#0F172A" text-anchor="middle">火+混</text>
+<rect x="254" y="288" width="94" height="60" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="301" y="308" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">Tiled_6</text>
+<text x="301" y="324" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">110</text>
+<text x="301" y="340" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#0F172A" text-anchor="middle">贴+混</text>
+<rect x="356" y="288" width="94" height="60" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6" filter="url(#sh)"/>
+<text x="403" y="308" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#7C3AED" text-anchor="middle">Tiled_7</text>
+<text x="403" y="324" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">111</text>
+<text x="403" y="340" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#0F172A" text-anchor="middle">全特性满配</text>
+<rect x="50" y="376" width="400" height="26" rx="13.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="250.0" y="392.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">1,647 指令 (Tiled_0) vs 2,466 指令 (Tiled_7) 按需派发</text>
+<rect x="488" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="710" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">CS_ProjDecalCut：零拓扑重排原地剃发 / 断发</text>
+<text x="570" y="162" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#DC2626" text-anchor="middle">A. 发根命中伤疤/剃发</text>
+<path d="M 526 196 Q 600 184 680 198" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="4,3"/>
+<circle cx="526" cy="194" r="4.5" fill="#CBD5E1"/>
+<circle cx="564" cy="194" r="4.5" fill="#CBD5E1"/>
+<circle cx="602" cy="194" r="4.5" fill="#CBD5E1"/>
+<circle cx="640" cy="194" r="4.5" fill="#CBD5E1"/>
+<circle cx="680" cy="194" r="4.5" fill="#CBD5E1"/>
+<circle cx="680" cy="194" r="7" fill="#DC2626"/>
+<rect x="708" y="178" width="198" height="30" rx="15.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/><text x="807.0" y="196.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#DC2626" text-anchor="middle">末顶点 dw3 = 0 (4 B 秒剔整丝)</text>
+<text x="590" y="250" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#D97706" text-anchor="middle">B. 中段烧断 / 剪断（原地坍缩）</text>
+<path d="M 526 286 L 578 282 L 630 286" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+<path d="M 630 286 L 682 292 L 734 300" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+<circle cx="526" cy="285" r="5" fill="#2563EB"/>
+<circle cx="578" cy="285" r="5" fill="#2563EB"/>
+<circle cx="630" cy="285" r="5" fill="#2563EB"/>
+<circle cx="630" cy="285" r="8" fill="none" stroke="#D97706" stroke-width="2.5"/>
+<text x="630" y="270" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">断点 k</text>
+<circle cx="682" cy="292" r="4.5" fill="#FCA5A5"/>
+<circle cx="734" cy="300" r="4.5" fill="#FCA5A5"/>
+<path d="M 730 310 C 700 342, 655 342, 634 300" fill="none" stroke="#D97706" stroke-width="2.2"/>
+<polygon points="632.0,296.0 639.3,301.0 632.6,304.9" fill="#D97706"/>
+<rect x="748" y="272" width="160" height="42" rx="21.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="828.0" y="296.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">[k..N-1] 全部覆写为断点 k</text>
+<rect x="514" y="360" width="392" height="42" rx="21.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/><text x="710.0" y="384.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#16A34A" text-anchor="middle">顶点数和索引缓冲一字节不动 · 实时支持伤口剃发与火烧断发</text>
+</svg>

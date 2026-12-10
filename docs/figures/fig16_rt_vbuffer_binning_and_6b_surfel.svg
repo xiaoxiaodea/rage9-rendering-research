@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 16 · 内联光追分桶管线与 6 字节紧凑 Surfel 位布局</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">Part IV &amp; XII 章节图解：用分桶 Compute 彻底替代 DXR SBT；6 字节跨卷传递反照率/法线/自发光/房间号</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="904" height="150" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="480" y="118" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">无 DXR SBT 链路：Ray Binning -&gt; V-Buffer -&gt; Shader Binning -&gt; 按材质独立着色</text>
+<rect x="46" y="140" width="140" height="76" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="46" y="140" width="140" height="5" rx="2.5" fill="#2563EB"/>
+<text x="116.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">1. Ray Binning</text>
+<text x="116.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">LDS 按方向重排</text>
+<rect x="216" y="140" width="148" height="76" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="216" y="140" width="148" height="5" rx="2.5" fill="#D97706"/>
+<text x="290.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">2. 64b 内联光追</text>
+<text x="290.0" y="196" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="600" fill="#D97706" text-anchor="middle">image_bvh64</text>
+<rect x="394" y="140" width="140" height="76" rx="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="394" y="140" width="140" height="5" rx="2.5" fill="#0D9488"/>
+<text x="464.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">3. 写 V-Buffer</text>
+<text x="464.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#0D9488" text-anchor="middle">3 DWORD 命中</text>
+<rect x="564" y="140" width="152" height="76" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="564" y="140" width="152" height="5" rx="2.5" fill="#7C3AED"/>
+<text x="640.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">4. Shader Binning</text>
+<text x="640.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#7C3AED" text-anchor="middle">按材质 ID 分桶</text>
+<rect x="746" y="140" width="166" height="76" rx="9" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="746" y="140" width="166" height="5" rx="2.5" fill="#16A34A"/>
+<text x="829.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">5. 材质专属 CS</text>
+<text x="829.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#16A34A" text-anchor="middle">零 ClosestHit 发散</text>
+<line x1="188.0" y1="178.0" x2="208.4" y2="178.0" stroke="#334155" stroke-width="2.0"/><polygon points="214.0,178.0 206.0,181.8 206.0,174.2" fill="#334155"/>
+<line x1="366.0" y1="178.0" x2="386.4" y2="178.0" stroke="#334155" stroke-width="2.0"/><polygon points="392.0,178.0 384.0,181.8 384.0,174.2" fill="#334155"/>
+<line x1="536.0" y1="178.0" x2="556.4" y2="178.0" stroke="#334155" stroke-width="2.0"/><polygon points="562.0,178.0 554.0,181.8 554.0,174.2" fill="#334155"/>
+<line x1="718.0" y1="178.0" x2="738.4" y2="178.0" stroke="#334155" stroke-width="2.0"/><polygon points="744.0,178.0 736.0,181.8 736.0,174.2" fill="#334155"/>
+<rect x="28" y="258" width="904" height="166" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="480" y="284" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">跨卷实证 6 字节命中 Surfel（CS_RaytracingResolve -&gt; CS_Primary_Shade，6×单字节读）</text>
+<text x="76" y="330" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#2563EB" text-anchor="middle">常规面元</text>
+<rect x="128" y="306" width="80.625" height="38" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="168.3125" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">R (5b)</text>
+<rect x="208.625" y="306" width="80.625" height="38" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="248.9375" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#16A34A" text-anchor="middle">G (5b)</text>
+<rect x="289.25" y="306" width="80.625" height="38" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="329.5625" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">B (5b)</text>
+<rect x="369.875" y="306" width="80.625" height="38" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="410.1875" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#0D9488" text-anchor="middle">OctX (5b)</text>
+<rect x="450.5" y="306" width="80.625" height="38" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="490.8125" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#0D9488" text-anchor="middle">OctY (5b)</text>
+<rect x="531.125" y="306" width="48.375" height="38" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="555.3125" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9" font-weight="700" fill="#D97706" text-anchor="middle">Rough</text>
+<rect x="579.5" y="306" width="64.5" height="38" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="611.75" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#334155" text-anchor="middle">Flg</text>
+<rect x="644.0" y="306" width="16.125" height="38" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="652.0625" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9" font-weight="700" fill="#DC2626" text-anchor="middle">P</text>
+<rect x="660.125" y="306" width="16.125" height="38" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.6"/>
+<text x="668.1875" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9" font-weight="700" fill="#0D9488" text-anchor="middle">W</text>
+<rect x="676.25" y="306" width="225.75" height="38" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="789.125" y="329" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#7C3AED" text-anchor="middle">13b 房间号 + Flag</text>
+<text x="76" y="380" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#D97706" text-anchor="middle">自发光面元</text>
+<rect x="128" y="356" width="161.25" height="38" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="208.625" y="379" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">Emissive R (5e5m)</text>
+<rect x="289.25" y="356" width="161.25" height="38" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="369.875" y="379" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">Emissive G (5e5m)</text>
+<rect x="450.5" y="356" width="161.25" height="38" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="531.125" y="379" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">Emissive B (5e5m)</text>
+<rect x="611.75" y="356" width="32.25" height="38" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="627.875" y="379" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9" font-weight="700" fill="#64748B" text-anchor="middle">0</text>
+<rect x="644.0" y="356" width="258.0" height="38" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="773.0" y="379" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#7C3AED" text-anchor="middle">共用 b4..b5（房间号 + 优先重追踪位）</text>
+<text x="515" y="412" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#64748B" text-anchor="middle">b0..b3 以 3× v_lshl_or_b32 拼 32-bit；b5 bit7 触发高优重追踪计数</text>
+</svg>

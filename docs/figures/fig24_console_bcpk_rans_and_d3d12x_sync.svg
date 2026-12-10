@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 24 · Xbox 主机硬件 BCPack 纹理流送与 D3D12X 无 Fence 同步</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">Part XVI 章节图解：SSD 经硬件 rANS+历史字典直进显存；多队列靠片上 64-bit 共享字无锁编织</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="904" height="148" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="480" y="118" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Xbox Series X/S 零 CPU 纹理流送：DirectStorage -&gt; 硬件 BCPack -&gt; RbPlus 微瓦片</text>
+<rect x="46" y="140" width="140" height="76" rx="9" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="46" y="140" width="140" height="5" rx="2.5" fill="#334155"/>
+<text x="116.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">SSD 压缩块</text>
+<text x="116.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">57 TTPF 池</text>
+<rect x="216" y="140" width="162" height="76" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="216" y="140" width="162" height="5" rx="2.5" fill="#7C3AED"/>
+<text x="297.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">12/16 路 rANS</text>
+<text x="297.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#7C3AED" text-anchor="middle">硬件熵解码</text>
+<rect x="408" y="140" width="174" height="76" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="408" y="140" width="174" height="5" rx="2.5" fill="#2563EB"/>
+<text x="495.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">256 块历史字典</text>
+<text x="495.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#2563EB" text-anchor="middle">滑窗回填 (BC1..7)</text>
+<rect x="612" y="140" width="152" height="76" rx="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="612" y="140" width="152" height="5" rx="2.5" fill="#0D9488"/>
+<text x="688.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Macro-Unshuffle</text>
+<text x="688.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#0D9488" text-anchor="middle">RbPlus 硬件瓦片</text>
+<rect x="794" y="140" width="118" height="76" rx="9" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6" filter="url(#sh)"/>
+<rect x="794" y="140" width="118" height="5" rx="2.5" fill="#16A34A"/>
+<text x="853.0" y="174" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">UMA 显存</text>
+<text x="853.0" y="196" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="600" fill="#16A34A" text-anchor="middle">零 CPU 拷贝</text>
+<line x1="188.0" y1="178.0" x2="208.4" y2="178.0" stroke="#334155" stroke-width="2.0"/><polygon points="214.0,178.0 206.0,181.8 206.0,174.2" fill="#334155"/>
+<line x1="380.0" y1="178.0" x2="400.4" y2="178.0" stroke="#334155" stroke-width="2.0"/><polygon points="406.0,178.0 398.0,181.8 398.0,174.2" fill="#334155"/>
+<line x1="584.0" y1="178.0" x2="604.4" y2="178.0" stroke="#334155" stroke-width="2.0"/><polygon points="610.0,178.0 602.0,181.8 602.0,174.2" fill="#334155"/>
+<line x1="766.0" y1="178.0" x2="786.4" y2="178.0" stroke="#334155" stroke-width="2.0"/><polygon points="792.0,178.0 784.0,181.8 784.0,174.2" fill="#334155"/>
+<rect x="28" y="258" width="904" height="166" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="480" y="284" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">D3D12X Console ABI：Slot 71-74 管线底部内存信号量（免 OS Fence 往返）</text>
+<rect x="52" y="304" width="240" height="44" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="172" y="330" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#7C3AED" text-anchor="middle">Async Queue #0..#4 (执行完)</text>
+<line x1="294.0" y1="326.0" x2="372.1" y2="326.0" stroke="#7C3AED" stroke-width="2.2"/><polygon points="378.0,326.0 369.5,330.1 369.5,321.9" fill="#7C3AED"/>
+<text x="336" y="316" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#7C3AED" text-anchor="middle">write64(val)</text>
+<rect x="380" y="300" width="200" height="106" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<text x="480" y="326" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12.5" font-weight="700" fill="#D97706" text-anchor="middle">UMA 64-bit 共享字</text>
+<text x="480" y="350" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">*pSignal = frameTick</text>
+<rect x="402" y="368" width="156" height="24" rx="12.0" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/><text x="480.0" y="383.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">GPU 直写直等 · 0 内核态</text>
+<line x1="582.0" y1="360.0" x2="660.0" y2="360.0" stroke="#2563EB" stroke-width="2.2"/><polygon points="666.0,360.0 657.5,364.1 657.5,355.9" fill="#2563EB"/>
+<text x="624" y="350" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">wait64(&gt;=)</text>
+<rect x="668" y="338" width="240" height="44" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="788" y="364" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#2563EB" text-anchor="middle">Direct Graphics Queue (秒接续)</text>
+<rect x="52" y="368" width="286" height="26" rx="13.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="195.0" y="384.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">Slot 57 预编译 25,471 PSO · 寄存器直写硬件</text>
+<rect x="668" y="304" width="240" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/><text x="788.0" y="319.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#334155" text-anchor="middle">EXE 10 核: Pull-Model 纯色/清除</text>
+</svg>

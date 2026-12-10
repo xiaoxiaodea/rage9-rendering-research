@@ -25,6 +25,8 @@
 
 ## 15.1 标准原生 Mesh Shader：`MS_VS_PedTransformFire_8aeae56d_Wrapped`（593 insns）
 
+![图 2 · 零 Amplification Shader 几何管线与 16 B Meshlet 布局](../figures/fig02_meshlet_cull_and_16b_packing.svg)
+
 ### 15.1.1 元信息、Root Signature 槽位与 `MS_` 间接剔除派发契约
 
 | 属性 | 实测值 |
@@ -520,6 +522,8 @@ void MSNC_VS_MirrorReflectionPedTransformSkinD(
 ---
 
 ## 15.4 眼球五重微光学与视网膜照膜逆反射内核：`TL_PS_NoDir_PBR_MATERIAL_EYE_RETROREFLECTION`（5,277 insns）
+
+![图 8 · 四大微光学 PBR 物理光路对比图](../figures/fig08_micro_optics_pbr_4models.svg)
 
 ### 15.4.1 独占资源映射表（+12 项全解）
 

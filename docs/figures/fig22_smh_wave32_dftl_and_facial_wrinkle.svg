@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 22 · 单波发丝 DFTL 求解器与面部零邻接表法线 / 皱纹机制</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">Part XIII 章节图解：左为 32 线程零 LDS 发丝约束接力；右为 O(1) 动态法线与单原子皱纹统计</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="250" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">单波 Wave32 零 LDS 发丝约束求解（DFTL）</text>
+<rect x="52" y="162" width="60" height="46" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.6"/>
+<text x="82" y="189" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">头皮根</text>
+<line x1="112" y1="185" x2="138" y2="185" stroke="#2563EB" stroke-width="3"/>
+<line x1="138" y1="185" x2="198" y2="200" stroke="#2563EB" stroke-width="3"/>
+<line x1="198" y1="200" x2="258" y2="224" stroke="#2563EB" stroke-width="3"/>
+<line x1="258" y1="224" x2="318" y2="256" stroke="#2563EB" stroke-width="3"/>
+<line x1="318" y1="256" x2="378" y2="286" stroke="#2563EB" stroke-width="3"/>
+<circle cx="138" cy="185" r="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+<text x="138" y="189" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">L0</text>
+<circle cx="198" cy="200" r="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+<text x="198" y="204" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">L1</text>
+<circle cx="258" cy="224" r="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+<text x="258" y="228" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">L2</text>
+<circle cx="318" cy="256" r="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+<text x="318" y="260" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">L3</text>
+<circle cx="378" cy="286" r="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+<text x="378" y="290" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">L..31</text>
+<path d="M 198 178 Q 228 144 256 202" fill="none" stroke="#0D9488" stroke-width="2"/>
+<polygon points="257.0,204.0 250.4,198.9 256.9,195.7" fill="#0D9488"/>
+<rect x="168" y="134" width="152" height="22" rx="11.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="244.0" y="148.6" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#0D9488" text-anchor="middle">v_readlane_b32 单周期广播</text>
+<path d="M 248 244 Q 214 268 198 224" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,2"/>
+<polygon points="198.0,220.0 202.7,226.2 196.1,227.5" fill="#DC2626"/>
+<text x="174" y="276" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">速度冲量回传</text>
+<rect x="50" y="336" width="400" height="26" rx="13.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="250.0" y="352.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">1 根发丝 &lt;=32 顶点常驻 VGPR · 0 B LDS · NaN 自动回退安全位</text>
+<text x="250" y="392" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">搭配 6 类 CCD 碰撞原语（扫掠圆柱/OBB/头盔内包容体）+ 水气双流体</text>
+<rect x="488" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="710" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">面部 O(1) 法线重构与单原子 16-bit 皱纹累加</text>
+<line x1="568.0" y1="226.0" x2="666.6" y2="195.6" stroke="#2563EB" stroke-width="2.4"/><polygon points="672.0,194.0 665.5,200.0 663.2,192.7" fill="#2563EB"/>
+<line x1="586.0" y1="174.0" x2="650.2" y2="241.9" stroke="#0D9488" stroke-width="2.4"/><polygon points="654.0,246.0 645.7,242.8 651.3,237.5" fill="#0D9488"/>
+<line x1="620.0" y1="210.0" x2="620.0" y2="153.9" stroke="#DC2626" stroke-width="2.8"/><polygon points="620.0,148.0 624.1,156.5 615.9,156.5" fill="#DC2626"/>
+<circle cx="620" cy="210" r="5" fill="#0F172A"/>
+<text x="678" y="190" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">E0</text>
+<text x="664" y="252" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">E1</text>
+<text x="660" y="158" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#DC2626" text-anchor="middle">N = E0×E1</text>
+<rect x="714" y="152" width="194" height="108" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" filter="url(#sh)"/>
+<text x="811" y="176" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">零邻接表动态法线</text>
+<text x="811" y="198" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">每顶点离线存 2 对索引</text>
+<text x="811" y="218" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">仅占 8 B/vert</text>
+<rect x="732" y="228" width="158" height="22" rx="11.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="811.0" y="242.6" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#0D9488" text-anchor="middle">2 线程协作 LDS 一次叉乘</text>
+<text x="710" y="294" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">单条 buffer_atomic_add 同步累计皱纹应变 + 邻接面数</text>
+<rect x="522" y="308" width="130" height="42" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="587" y="326" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#7C3AED" text-anchor="middle">bits [15:12] (4b)</text>
+<text x="587" y="342" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#0F172A" text-anchor="middle">邻接面计数 +1</text>
+<rect x="656" y="308" width="248" height="42" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+<text x="780" y="326" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">bits [11:0] (12b)</text>
+<text x="780" y="342" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#0F172A" text-anchor="middle">三角形变形/静息面积应变累计和</text>
+<rect x="522" y="366" width="382" height="26" rx="13.0" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/><text x="713.0" y="382.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#16A34A" text-anchor="middle">FinalizeStretch 精确整数除法求均值 -&gt; 驱动实时动态皱纹</text>
+</svg>

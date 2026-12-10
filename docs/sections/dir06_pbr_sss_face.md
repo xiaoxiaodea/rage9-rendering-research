@@ -10,6 +10,8 @@
 
 ## 6.1 角色面部粘连嘴唇计算核：`ped_standard_head_cs:CS_ComputeStickyLips`
 
+![图 18 · 零 exp Cardano 皮肤次表面散射与粘连嘴唇形变](../figures/fig18_cardano_sss_and_sticky_lips.svg)
+
 ### 6.1.1 元信息与资源绑定表
 
 | 字段 | 值 |
@@ -629,6 +631,8 @@ L_WriteOutput:
 ---
 
 ## 6.3 微光学 PBR 延迟光照矩阵：四路着色器结构对齐 Diff 与公共骨架
+
+![图 8 · 四大微光学 PBR 物理光路对比图](../figures/fig08_micro_optics_pbr_4models.svg)
 
 四份 `TL_PS_NoDir_PBR_MATERIAL_*` 着色器均源自同一套 RAGE 9 延迟片元光照 Uber-Shader（`NoDir` 表示处理非定向局部 Clustered 光源 + 间接 IBL + 水体焦散 + 后处理混合；太阳定向光在独立 Pass 中完成）。
 

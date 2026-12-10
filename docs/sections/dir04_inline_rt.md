@@ -7,6 +7,8 @@
 
 ## 0. 体系总览与核心硬件机制横向对比
 
+![图 4 · 离线 BVH4 负偏移父指针与 2 KB 混合 LDS 栈闭环](../figures/fig04_inline_rt_lds_stack_and_bvh4.svg)
+
 ### 0.1 七大着色器管线分工总表
 
 | 编号 | 着色器名称 | Wave | 代码范围 / 字节 | 指令数 | 常量池 | 管线角色 |
@@ -778,6 +780,8 @@ void CS_DenoiseSpatialSeparableX(uint3 gtid : SV_GroupThreadID, uint3 gid : SV_G
 ---
 
 ## 5. `spec:CS_RaytracingResolve_f21e9178_Wrapped`
+
+![图 16 · 内联光追分桶管线与 6 字节紧凑 Surfel 位布局](../figures/fig16_rt_vbuffer_binning_and_6b_surfel.svg)
 
 ### 5.1 元信息与资源绑定表
 

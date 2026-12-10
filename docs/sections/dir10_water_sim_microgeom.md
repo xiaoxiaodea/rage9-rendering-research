@@ -26,6 +26,8 @@
 
 ## 1. ShallowWaterSim 动态浅水方程物理仿真管线（Shaders 1–5）
 
+![图 20 · 浅水 HLL 黎曼求解器与海洋 Hex-Tiling 消平铺](../figures/fig20_shallow_water_hll_and_hex_tiling.svg)
+
 `ShallowWaterSim` 维护一张 4 通道 2D 仿真状态纹理（UAV `reg=12` / SRV `reg=81`，格式为 `float4`）：
 - `.x`（`R`）：水深 $h \ge 0$
 - `.y`（`G`）：X 方向动量通量 $hu$（或交错面速度 $u$）
@@ -1038,6 +1040,8 @@ for (uint ix = 0; ix < subCountX; ++ix) {
 ---
 
 ## 5. 微几何水块位移求值与 2.5D 水面图元 Compute 生成器（Shader 11）
+
+![图 9 · 44 B Compute 水面三棱柱与半沉水面遮罩闭环](../figures/fig09_water_44b_prism_and_underwater_mask.svg)
 
 ### 5.1 `water_micro_geom_renderer:CS_SurfacePrimitivesOptimized_12e6e205_Wrapped`（5,981 insns + 28B cpool，Wave32）
 

@@ -234,6 +234,8 @@ float4 PS_ExeFlatClear_RGBA(VSOut i) : SV_Target0 { return i.color.xyzw; }
 
 ## 3. FidelityFX 4.1.1 FSPX (`FSR4_Int8`) 神经超分架构与 `v_dot4_i32_i8` 硬件语义
 
+![图 11 · RAGE 9 双轨 GPU 深度学习架构：面部张量引擎与 FSR4_Int8](../figures/fig11_ml_compute_graph_and_fsr4_int8.svg)
+
 `amd_fidelityfx_upscaler_xbox.dll`（SHA-256 `faff02f2...a75fa`，Provider `FSR4_Int8`）内嵌 **29 枚**未压缩原生 RDNA2 计算着色器，使用 AMD 主机专属 **`ACCC`/`FSPX`** 格式，核心神经网络推理完全构建在 RDNA2 **INT8 4-way 点积指令（DP4A）**之上。
 
 ### 3.1 `FSPX` 二进制容器格式与 Kind 0/1/6/7 位级结构体
@@ -359,6 +361,8 @@ inline int32_t RDNA2_v_dot4_i32_i8(uint32_t a, uint32_t b, int32_t c,
 ---
 
 ## 4. Xbox Series X/S D3D12X (`d3d12_xs`) Console ABI 与帧提交底层管线
+
+![图 24 · Xbox 主机硬件 BCPack 纹理流送与 D3D12X 无 Fence 同步](../figures/fig24_console_bcpk_rans_and_d3d12x_sync.svg)
 
 Xbox Series 的 `d3d12_xs.dll` 虽在概念上继承 PC D3D12，但在 **ABI 调用约定、统一内存直通、内联命令录制、无锁 GPU 内存写/等、以及原生管线反序列化** 上与 PC 存在根本分歧。以下依据零售包实测（`Package`）与跨标题验证（`Sibling`）整理核心差异。
 

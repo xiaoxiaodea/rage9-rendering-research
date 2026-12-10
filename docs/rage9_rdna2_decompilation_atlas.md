@@ -101,14 +101,14 @@
 
 ## 目录导航
 
-- **Part I** · [方向 1：几何剔除、零 LDS Hi-Z 深度金字塔与 MSTS/MST_DS 曲面细分融合](./rage9_rdna2_decompilation_atlas.md#L114-L1342)（`L114–L1342`，1,229 行）
-- **Part II** · [方向 2：6-Surface FP16 压缩 G-Buffer、分块深度/法线锥与 512 B 11 平面裁剪光源聚类](./rage9_rdna2_decompilation_atlas.md#L1343-L2414)（`L1343–L2414`，1,072 行）
-- **Part III** · [方向 3：SMH 亿级丝级 GPU 毛发——软件细丝光栅化、3-bit 特征分桶解析与火焰/贴花剪发](./rage9_rdna2_decompilation_atlas.md#L2415-L3601)（`L2415–L3601`，1,187 行）
-- **Part IV** · [方向 4：纯内联 Compute 光追体系——双轨 BVH、4,608 B 旋转 LUT、V-Buffer 解析与 14K 阴影核](./rage9_rdna2_decompilation_atlas.md#L3602-L5185)（`L3602–L5185`，1,584 行）
-- **Part V** · [方向 5：四级混合全局光照 GI——混合 2 KB LDS 栈、反射焦散与 16 变体 FinalGather 位开关](./rage9_rdna2_decompilation_atlas.md#L5186-L6226)（`L5186–L6226`，1,041 行）
-- **Part VI** · [方向 6：微光学 PBR 延迟光照矩阵（衍射/虹彩/逆反射/闪片）、方差缩减 SSS 与粘连嘴唇](./rage9_rdna2_decompilation_atlas.md#L6227-L7577)（`L6227–L7577`，1,351 行）
-- **Part VII** · [方向 7：5-Pass GPU 无锁堆碎片整理器 DefragHeap 与双端队列 Scalarized/Vectorized 贴花](./rage9_rdna2_decompilation_atlas.md#L7578-L9274)（`L7578–L9274`，1,697 行）
-- **Part VIII** · [方向 8：稀疏河流编解码、半沉水面三棱柱、Froxel 重要性采样、TAA2 与 ACES ICtCp 烘焙](./rage9_rdna2_decompilation_atlas.md#L9275-L11006)（`L9275–L11006`，1,732 行）
+- **Part I** · [方向 1：几何剔除、零 LDS Hi-Z 深度金字塔与 MSTS/MST_DS 曲面细分融合](./rage9_rdna2_decompilation_atlas.md#L114-L1346)（`L114–L1346`，1,233 行）
+- **Part II** · [方向 2：6-Surface FP16 压缩 G-Buffer、分块深度/法线锥与 512 B 11 平面裁剪光源聚类](./rage9_rdna2_decompilation_atlas.md#L1347-L2422)（`L1347–L2422`，1,076 行）
+- **Part III** · [方向 3：SMH 亿级丝级 GPU 毛发——软件细丝光栅化、3-bit 特征分桶解析与火焰/贴花剪发](./rage9_rdna2_decompilation_atlas.md#L2423-L3613)（`L2423–L3613`，1,191 行）
+- **Part IV** · [方向 4：纯内联 Compute 光追体系——双轨 BVH、4,608 B 旋转 LUT、V-Buffer 解析与 14K 阴影核](./rage9_rdna2_decompilation_atlas.md#L3614-L5201)（`L3614–L5201`，1,588 行）
+- **Part V** · [方向 5：四级混合全局光照 GI——混合 2 KB LDS 栈、反射焦散与 16 变体 FinalGather 位开关](./rage9_rdna2_decompilation_atlas.md#L5202-L6246)（`L5202–L6246`，1,045 行）
+- **Part VI** · [方向 6：微光学 PBR 延迟光照矩阵（衍射/虹彩/逆反射/闪片）、方差缩减 SSS 与粘连嘴唇](./rage9_rdna2_decompilation_atlas.md#L6247-L7601)（`L6247–L7601`，1,355 行）
+- **Part VII** · [方向 7：5-Pass GPU 无锁堆碎片整理器 DefragHeap 与双端队列 Scalarized/Vectorized 贴花](./rage9_rdna2_decompilation_atlas.md#L7602-L9300)（`L7602–L9300`，1,699 行）
+- **Part VIII** · [方向 8：稀疏河流编解码、半沉水面三棱柱、Froxel 重要性采样、TAA2 与 ACES ICtCp 烘焙](./rage9_rdna2_decompilation_atlas.md#L9301-L11036)（`L9301–L11036`，1,736 行）
 
 ---
 # Part I · 方向 1：几何剔除、零 LDS Hi-Z 深度金字塔与 MSTS/MST_DS 曲面细分融合
@@ -118,6 +118,8 @@
 ---
 
 ### 0. 管线全景架构与跨着色器共享数据契约
+
+![图 2 · 零 Amplification Shader 几何管线与 16 B Meshlet 布局](./figures/fig02_meshlet_cull_and_16b_packing.svg)
 
 这 5 个着色器首尾相接，完整呈现了 RAGE 9 基于 **Reversed-Z（近平面 = 1.0，远平面 = 0.0）** 的 GPU-Driven 几何前端与 **MSTS（Mesh Shader Tessellation System）两段式软件曲面细分框架**：
 
@@ -202,6 +204,8 @@
 ---
 
 ### 1. `depth_pyramid:CS_InitDepthPyramid2x2_e4231698_Wrapped`
+
+![图 13 · 零 LDS 四级 Hi-Z 规约与 MSTS 曲面细分原理](./figures/fig13_hiz_swizzle_and_msts_pntri.svg)
 
 #### 1.1 元信息与 Root Signature / Resource 槽位映射
 
@@ -1350,6 +1354,8 @@ void MST_DS_PNTri_Cascade(
 
 ### 0. 全局管线架构与核心数据布局总览
 
+![图 3 · 6-Surface G-Buffer 位布局与双开方 F0 精度曲线](./figures/fig03_gbuffer_6mrt_and_rtz_curve.svg)
+
 #### 0.1 G-Buffer 5-MRT + Depth/Stencil 通道编码总表（经 PS/CS 交叉验证）
 
 | 目标表面 | 导出指令 | 通道 | 精确编码公式（来源与消费端双验证） | 用途 |
@@ -2078,6 +2084,8 @@ void CS_DepthProcessing(uint3 groupId : SV_GroupID, uint3 tid : SV_GroupThreadID
 
 ### 5. `tiled_lighting:CS_ClusterLightsWorldSpaceIntensityBased_07a2af12_Wrapped`（512B 11 平面裁剪光源世界空间 3D 聚类）
 
+![图 14 · 512 B 光源 11 平面裁剪与零原子稀疏聚类](./figures/fig14_light_512b_11planes_and_cluster.svg)
+
 #### 5.1 元信息与资源绑定表
 
 - **Stage / Wave / 线程组**：Compute Shader / Wave64 / `[numthreads(4, 4, 4)]`（64 线程 = 1 Wave64 = 1 个 **4x4x4 超级体素单元**，内部按 3D Morton 曲线重排）
@@ -2518,6 +2526,8 @@ RAGE 9 的 **SMH（Strand-based / Simulation Mesh Hair）** 系统放弃了传�
 
 ### 1. `smh_draw_64:CS_VisHair_969c6f85_Wrapped`（580 条指令 — 100% 逐条还原）
 
+![图 6 · 为什么 SMH 毛发要用 580 指令 Compute 软件细丝光栅化](./figures/fig06_smh_hair_raster_vs_quad_overdraw.svg)
+
 #### 1.1 元信息与资源绑定表
 
 - **着色器名称**：`smh_draw_64:CS_VisHair_969c6f85_Wrapped`
@@ -2874,6 +2884,8 @@ uint2 PS_HairStrandVBuffer(
 ---
 
 ### 3. `CS_ResolveToGBufferTiled_0`（1,647 insns）vs `Tiled_7`（2,466 insns）逐块对比与 8 档分桶揭秘
+
+![图 15 · SMH 毛发 3-bit 特征分桶与零拓扑原地断发机制](./figures/fig15_smh_3bit_bins_and_decal_cut.svg)
 
 #### 3.1 核心发现：0~7 八档的精确含义 = 3-bit 正交特性分桶掩码（`0b000` .. `0b111`）
 
@@ -3607,6 +3619,8 @@ void CS_ProjDecalCut(uint3 groupId : SV_GroupID, uint localId : SV_GroupThreadID
 ---
 
 ### 0. 体系总览与核心硬件机制横向对比
+
+![图 4 · 离线 BVH4 负偏移父指针与 2 KB 混合 LDS 栈闭环](./figures/fig04_inline_rt_lds_stack_and_bvh4.svg)
 
 #### 0.1 七大着色器管线分工总表
 
@@ -4379,6 +4393,8 @@ void CS_DenoiseSpatialSeparableX(uint3 gtid : SV_GroupThreadID, uint3 gid : SV_G
 ---
 
 ### 5. `spec:CS_RaytracingResolve_f21e9178_Wrapped`
+
+![图 16 · 内联光追分桶管线与 6 字节紧凑 Surfel 位布局](./figures/fig16_rt_vbuffer_binning_and_6b_surfel.svg)
 
 #### 5.1 元信息与资源绑定表
 
@@ -5202,6 +5218,8 @@ void CS_RTShadowTrace32TemporalHQ_OneOver8RPP(uint3 gtid : SV_GroupThreadID, uin
 
 ### 5.0 架构总览：RAGE 9 四级混合全局光照数据流
 
+![图 5 · 四级混合全局光照（GI）空间层级与防穿墙机制](./figures/fig05_hybrid_gi_4tier_probes.svg)
+
 由 6 个着色器交叉引用的寄存器槽位、常量缓冲区偏移（例如 `cbv_3[0x00..0x0f]` 与 `cbv_3[0x10..0x1f]`）及位压缩协议可严格确证，RAGE 9 的漫反射/镜面间接光照采用**四级混合层次结构**：
 
 - **第 1 级（高频近场直接追踪 / Direct-Traced Deferred Gather）**：`CS_DeferredGather_Shared_Wave32` 在 `cbv_3[0..15]` 分辨率下发射短距射线（最大距离由当前辐照度缓存级联体素边长的 $2\sqrt{3}$ 倍截断），使用 RDNA2 `image_bvh_intersect_ray` + **LDS 共享 TLAS 栈（1 KB）+ 每通道无 Bank 冲突 BLAS 环形栈（1 KB）+ 无栈父指针回退**，将命中几何压缩为 12 字节（3 DWORD）延迟着色载荷（`uav reg=44`）。其延迟着色产出（`srv_376` 辐照度、`srv_370` 深度、`srv_378` 法线）可在 `FinalGather` 中经 4-tap Shirley-Chiu 同心圆盘双边上采样直接覆盖粗糙探针结果。
@@ -5890,6 +5908,8 @@ void CS_ScreenProbes_TemporalResolve_ReflectiveCaustics(uint3 gid : SV_GroupID, 
 
 ### 5.5 `CS_FinalGather_0_0_0_0` vs `CS_FinalGather_1_1_1_1`（全屏最终汇聚与 4 位功能开关逐块 Diff）
 
+![图 17 · FinalGather 加权蓄水池采样与 16 变体开关解码](./figures/fig17_gi_finalgather_reservoir_4bits.svg)
+
 #### 5.5.1 元信息、核心差异与 32B 常量池解析
 
 | 指标 | `CS_FinalGather_0_0_0_0` | `CS_FinalGather_1_1_1_1` | 差异分析 |
@@ -6235,6 +6255,8 @@ void CS_FinalGather(uint3 gid : SV_GroupID, uint3 gtid : SV_GroupThreadID)
 ---
 
 ### 6.1 角色面部粘连嘴唇计算核：`ped_standard_head_cs:CS_ComputeStickyLips`
+
+![图 18 · 零 exp Cardano 皮肤次表面散射与粘连嘴唇形变](./figures/fig18_cardano_sss_and_sticky_lips.svg)
 
 #### 6.1.1 元信息与资源绑定表
 
@@ -6855,6 +6877,8 @@ L_WriteOutput:
 ---
 
 ### 6.3 微光学 PBR 延迟光照矩阵：四路着色器结构对齐 Diff 与公共骨架
+
+![图 8 · 四大微光学 PBR 物理光路对比图](./figures/fig08_micro_optics_pbr_4models.svg)
 
 四份 `TL_PS_NoDir_PBR_MATERIAL_*` 着色器均源自同一套 RAGE 9 延迟片元光照 Uber-Shader（`NoDir` 表示处理非定向局部 Clustered 光源 + 间接 IBL + 水体焦散 + 后处理混合；太阳定向光在独立 Pass 中完成）。
 
@@ -7601,6 +7625,8 @@ float EvalAnalyticBinomialGlintNDF(
 ## Part I：GPU 实时无锁堆碎片整理器 `DefragHeap`（5-Pass 全量 100% 逐条还原）
 
 ### 1. 系统架构与核心 GPU 堆元数据结构体
+
+![图 7 · GPU 无锁堆整理器 DefragHeap 与双端队列贴花调度](./figures/fig07_defrag_heap_and_dual_ended_decal.svg)
 
 该子系统隶属 `vfx_triangleClip`（GPU 裁剪三角形网格/动态贴花几何体池），管理一块由 GPU 直接动态分配、释放与在线紧缩的原始字节堆（`uav u6`）。通过对全部 5 个着色器的交叉验证，其底层内存模型为 **Knuth 双向边界标记堆（Boundary-Tag Heap）+ 7-bit ABA 版本号 + 间接句柄表 + 分区最小脏偏移桶**。
 
@@ -9649,6 +9675,8 @@ void CS_HighDetailDeltas_UnpackPatchCubics(
 
 ### 二、water_underwater_mask：半沉水面近平面与 Tile 分类管线
 
+![图 9 · 44 B Compute 水面三棱柱与半沉水面遮罩闭环](./figures/fig09_water_44b_prism_and_underwater_mask.svg)
+
 为了在镜头**半沉于水面（Half-Submerged Camera）**时精确切分屏幕像素的水上与水下渲染状态（避免近平面裁切撕裂与水下雾/焦散错误），RAGE 9 将水体表面离散为一组 **44 字节紧凑三维水体三棱柱（Water Surface Prisms）**，先在 16x16 Tile 粒度分类为 **Bucket #0（纯水上）**、**Bucket #1（纯水下）** 和 **Bucket #2（跨界半沉）**，再仅对跨界半沉 Tile 逐像素求解近平面交集。
 
 #### 公共数据结构：44-Byte `WaterPrism`（`srv reg=88, stride=44`）
@@ -10384,6 +10412,8 @@ void CS_ComputeLuminanceBilateralGrid(
 ---
 
 ### 六、TAA2：实体遮罩与 CIELAB 视觉感知抗闪烁时域解析
+
+![图 12 · 编译器 85× 克隆奇观与 TAA2 视觉感知抗鬼影机制](./figures/fig12_shadows_water_clone_and_taa2.svg)
 
 #### 6.1 `TAA2:CS_TAA2_Resolve_dcad0c81_Wrapped`
 

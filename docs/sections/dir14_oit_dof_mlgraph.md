@@ -27,6 +27,8 @@
 
 ## 模块一：`alphaResolve` — 顺序无关半透明 OIT 与折射粗糙度预滤波/降噪管线
 
+![图 23 · 2-Layer RGB655 彩色透射 OIT 与 49-Tap 变形散景核](../figures/fig23_oit_rgb655_and_dof_bokeh_rings.svg)
+
 ### 1.1 `alphaResolve:CS_AlphaOitResolve_40c4baa3_Wrapped`
 
 - **元信息**：STAGE `CS` | WAVE `64` | 代码 `0x0000..0x0220`（101 insns） | 线程组 `[numthreads(8, 8, 1)]` | LDS `0B` | 常量池 `0B`
@@ -1413,6 +1415,8 @@ void CS_GenerateNonPowerOfTwoAlongXMips(uint3 gid : SV_GroupID, uint3 tid : SV_G
 ---
 
 ## 模块五：`compute_graph_ops` — RAGE 9 内置 GPU 深度学习张量计算图引擎
+
+![图 11 · RAGE 9 双轨 GPU 深度学习架构：面部张量引擎与 FSR4_Int8](../figures/fig11_ml_compute_graph_and_fsr4_int8.svg)
 
 这 5 个着色器完整揭示了 RAGE 9 (GTA VI) 内置的 **原生 GPU 神经网络推理与张量计算图执行引擎（Compute Graph Engine）** 的底层张量内存布局、算子协议与 RDNA2 FP16/U8 硬件优化。
 

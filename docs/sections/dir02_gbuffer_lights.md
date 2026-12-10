@@ -8,6 +8,8 @@
 
 ## 0. 全局管线架构与核心数据布局总览
 
+![图 3 · 6-Surface G-Buffer 位布局与双开方 F0 精度曲线](../figures/fig03_gbuffer_6mrt_and_rtz_curve.svg)
+
 ### 0.1 G-Buffer 5-MRT + Depth/Stencil 通道编码总表（经 PS/CS 交叉验证）
 
 | 目标表面 | 导出指令 | 通道 | 精确编码公式（来源与消费端双验证） | 用途 |
@@ -735,6 +737,8 @@ void CS_DepthProcessing(uint3 groupId : SV_GroupID, uint3 tid : SV_GroupThreadID
 ---
 
 ## 5. `tiled_lighting:CS_ClusterLightsWorldSpaceIntensityBased_07a2af12_Wrapped`（512B 11 平面裁剪光源世界空间 3D 聚类）
+
+![图 14 · 512 B 光源 11 平面裁剪与零原子稀疏聚类](../figures/fig14_light_512b_11planes_and_cluster.svg)
 
 ### 5.1 元信息与资源绑定表
 

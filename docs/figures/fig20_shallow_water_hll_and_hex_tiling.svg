@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" width="960" height="442">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="960" height="442" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="20" font-weight="700" fill="#0F172A">图 20 · 浅水 HLL 黎曼求解器与海洋 Hex-Tiling 消平铺</text>
+  <text x="28" y="60" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="13" fill="#64748B">Part X 章节图解：精确纠偏浅水数值格式，并直观拆解六边形三角晶格随机海浪混合</text>
+  <line x1="28" y1="74" x2="932" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="250" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">ShallowWaterSim：1D HLL Riemann 波动求解</text>
+<line x1="60.0" y1="314.0" x2="434.8" y2="314.0" stroke="#334155" stroke-width="1.8"/><polygon points="440.0,314.0 432.5,317.6 432.5,310.4" fill="#334155"/>
+<line x1="250.0" y1="314.0" x2="250.0" y2="155.2" stroke="#334155" stroke-width="1.8"/><polygon points="250.0,150.0 253.6,157.5 246.4,157.5" fill="#334155"/>
+<text x="432" y="332" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="600" fill="#64748B" text-anchor="middle">x (网格边)</text>
+<text x="272" y="156" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="11" font-weight="700" fill="#334155" text-anchor="middle">t</text>
+<polygon points="250,314 110,180 390,180" fill="#F0FDFA" opacity="0.75"/>
+<line x1="250" y1="314" x2="110" y2="180" stroke="#2563EB" stroke-width="2.8"/>
+<line x1="250" y1="314" x2="390" y2="180" stroke="#D97706" stroke-width="2.8"/>
+<rect x="74" y="248" width="86" height="24" rx="12.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="117.0" y="263.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">左态 Q_L</text>
+<rect x="200" y="214" width="100" height="26" rx="13.0" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/><text x="250.0" y="230.96" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#0D9488" text-anchor="middle">中间星态 Q*</text>
+<rect x="340" y="248" width="86" height="24" rx="12.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/><text x="383.0" y="263.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">右态 Q_R</text>
+<text x="136" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#2563EB" text-anchor="middle">S_L = u - 2√gh</text>
+<text x="364" y="172" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">S_R = u + 2√gh</text>
+<rect x="54" y="348" width="392" height="24" rx="12.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/><text x="250.0" y="363.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">非 ADI 三对角！实为 LeVeque 涨落形式 + g = 9.8 + NaN 自愈</text>
+<text x="250" y="398" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">配合 CS_IntegrateHeight 的 Matthias Müller 深水 CFL 稳定钳位</text>
+<rect x="488" y="92" width="444" height="332" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="710" y="120" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">海洋 4 组 Hex-Tiling：彻底消灭海浪平铺感</text>
+<rect x="512" y="154" width="136" height="136" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<rect x="524" y="166" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 528 186 Q 541 174 554 186" fill="none" stroke="#DC2626" stroke-width="2"/>
+<rect x="562" y="166" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 566 186 Q 579 174 592 186" fill="none" stroke="#DC2626" stroke-width="2"/>
+<rect x="600" y="166" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 604 186 Q 617 174 630 186" fill="none" stroke="#DC2626" stroke-width="2"/>
+<rect x="524" y="204" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 528 224 Q 541 212 554 224" fill="none" stroke="#DC2626" stroke-width="2"/>
+<rect x="562" y="204" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 566 224 Q 579 212 592 224" fill="none" stroke="#DC2626" stroke-width="2"/>
+<rect x="600" y="204" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 604 224 Q 617 212 630 224" fill="none" stroke="#DC2626" stroke-width="2"/>
+<rect x="524" y="242" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 528 262 Q 541 250 554 262" fill="none" stroke="#DC2626" stroke-width="2"/>
+<rect x="562" y="242" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 566 262 Q 579 250 592 262" fill="none" stroke="#DC2626" stroke-width="2"/>
+<rect x="600" y="242" width="34" height="34" fill="#FFF" stroke="#FCA5A5" stroke-width="1"/>
+<path d="M 604 262 Q 617 250 630 262" fill="none" stroke="#DC2626" stroke-width="2"/>
+<text x="580" y="310" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="11" font-weight="700" fill="#DC2626" text-anchor="middle">普通平铺：明显重复</text>
+<line x1="654.0" y1="222.0" x2="684.0" y2="222.0" stroke="#0D9488" stroke-width="2.4"/><polygon points="690.0,222.0 681.5,226.1 681.5,217.9" fill="#0D9488"/>
+<rect x="696" y="148" width="212" height="152" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+<polygon points="746,266 856,266 801,174" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<line x1="712" y1="210" x2="890" y2="210" stroke="#99F6E4" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="746" y1="266" x2="712" y2="210" stroke="#99F6E4" stroke-width="1.2"/>
+<line x1="856" y1="266" x2="890" y2="210" stroke="#99F6E4" stroke-width="1.2"/>
+<circle cx="746" cy="266" r="11" fill="#2563EB"/>
+<text x="746" y="270" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9.5" font-weight="700" fill="#FFF" text-anchor="middle">H1</text>
+<circle cx="856" cy="266" r="11" fill="#D97706"/>
+<text x="856" y="270" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9.5" font-weight="700" fill="#FFF" text-anchor="middle">H2</text>
+<circle cx="801" cy="174" r="11" fill="#7C3AED"/>
+<text x="801" y="178" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' font-size="9.5" font-weight="700" fill="#FFF" text-anchor="middle">H3</text>
+<circle cx="808" cy="232" r="5" fill="#DC2626"/>
+<text x="808" y="250" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">bary^71 权重</text>
+<rect x="512" y="344" width="396" height="26" rx="13.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/><text x="710.0" y="360.78" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">24-bit 哈希随机平移 + 跳过 &lt;=0.01 分支 · 覆盖 30.72×34.82 km 海域</text>
+<text x="710" y="398" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", sans-serif' font-size="10.5" font-weight="500" fill="#64748B" text-anchor="middle">11 层位移栈叠加完毕后，直接产出 44 B 三棱柱给水下遮罩</text>
+</svg>

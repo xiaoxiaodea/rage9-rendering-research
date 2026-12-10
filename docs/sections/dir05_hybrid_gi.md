@@ -17,6 +17,8 @@
 
 ## 5.0 架构总览：RAGE 9 四级混合全局光照数据流
 
+![图 5 · 四级混合全局光照（GI）空间层级与防穿墙机制](../figures/fig05_hybrid_gi_4tier_probes.svg)
+
 由 6 个着色器交叉引用的寄存器槽位、常量缓冲区偏移（例如 `cbv_3[0x00..0x0f]` 与 `cbv_3[0x10..0x1f]`）及位压缩协议可严格确证，RAGE 9 的漫反射/镜面间接光照采用**四级混合层次结构**：
 
 - **第 1 级（高频近场直接追踪 / Direct-Traced Deferred Gather）**：`CS_DeferredGather_Shared_Wave32` 在 `cbv_3[0..15]` 分辨率下发射短距射线（最大距离由当前辐照度缓存级联体素边长的 $2\sqrt{3}$ 倍截断），使用 RDNA2 `image_bvh_intersect_ray` + **LDS 共享 TLAS 栈（1 KB）+ 每通道无 Bank 冲突 BLAS 环形栈（1 KB）+ 无栈父指针回退**，将命中几何压缩为 12 字节（3 DWORD）延迟着色载荷（`uav reg=44`）。其延迟着色产出（`srv_376` 辐照度、`srv_370` 深度、`srv_378` 法线）可在 `FinalGather` 中经 4-tap Shirley-Chiu 同心圆盘双边上采样直接覆盖粗糙探针结果。
@@ -704,6 +706,8 @@ void CS_ScreenProbes_TemporalResolve_ReflectiveCaustics(uint3 gid : SV_GroupID, 
 ---
 
 ## 5.5 `CS_FinalGather_0_0_0_0` vs `CS_FinalGather_1_1_1_1`（全屏最终汇聚与 4 位功能开关逐块 Diff）
+
+![图 17 · FinalGather 加权蓄水池采样与 16 变体开关解码](../figures/fig17_gi_finalgather_reservoir_4bits.svg)
 
 ### 5.5.1 元信息、核心差异与 32B 常量池解析
 

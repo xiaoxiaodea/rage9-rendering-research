@@ -112,14 +112,14 @@
 
 ## 目录导航
 
-- **Part IX** · [方向 9：体积云多散射缓存、2×2 密度阴影图与分级局域光体积步进](./rage9_rdna2_decompilation_atlas_vol3.md#L125-L947)（`L125–L947`，823 行）
-- **Part X** · [方向 10：浅水 HLL Riemann 仿真、11 层海洋位移栈与 44 B Compute 水面图元管线](./rage9_rdna2_decompilation_atlas_vol3.md#L948-L2282)（`L948–L2282`，1,335 行）
-- **Part XI** · [方向 11：多级联 3D 风场与 6 类气动尾流、实体灼烧 V-Buffer 与蒙皮流动血迹](./rage9_rdna2_decompilation_atlas_vol3.md#L2283-L4197)（`L2283–L4197`，1,915 行）
-- **Part XII** · [方向 12：延迟分块阴影接收、发丝自阴影掩码、78 KB 水面降噪与 95.6 KB 探针着光核](./rage9_rdna2_decompilation_atlas_vol3.md#L4198-L5337)（`L4198–L5337`，1,140 行）
-- **Part XIII** · [方向 13：零 LDS 单波 DFTL 毛发动力学、DQ-PTS 子丝插值与面部 HSS/皱纹闭环](./rage9_rdna2_decompilation_atlas_vol3.md#L5338-L6155)（`L5338–L6155`，818 行）
-- **Part XIV** · [方向 14：2-Layer RGB655 OIT、DOFAware 景深、镜头光晕与 GPU FP16 深度学习计算图](./rage9_rdna2_decompilation_atlas_vol3.md#L6156-L7968)（`L6156–L7968`，1,813 行）
-- **Part XV** · [方向 15：5 重眼球照膜逆反射/磨砂透射/清漆各向异性 PBR 与原生 Mesh Shader (MS/MSNC)](./rage9_rdna2_decompilation_atlas_vol3.md#L7969-L8902)（`L7969–L8902`，934 行）
-- **Part XVI** · [方向 16：主机侧暗物质全栈闭环（EXE 10 核 / FSR4_Int8 FSPX / D3D12X / BCPack / BVH4）](./rage9_rdna2_decompilation_atlas_vol3.md#L8903-L9668)（`L8903–L9668`，766 行）
+- **Part IX** · [方向 9：体积云多散射缓存、2×2 密度阴影图与分级局域光体积步进](./rage9_rdna2_decompilation_atlas_vol3.md#L125-L949)（`L125–L949`，825 行）
+- **Part X** · [方向 10：浅水 HLL Riemann 仿真、11 层海洋位移栈与 44 B Compute 水面图元管线](./rage9_rdna2_decompilation_atlas_vol3.md#L950-L2288)（`L950–L2288`，1,339 行）
+- **Part XI** · [方向 11：多级联 3D 风场与 6 类气动尾流、实体灼烧 V-Buffer 与蒙皮流动血迹](./rage9_rdna2_decompilation_atlas_vol3.md#L2289-L4207)（`L2289–L4207`，1,919 行）
+- **Part XII** · [方向 12：延迟分块阴影接收、发丝自阴影掩码、78 KB 水面降噪与 95.6 KB 探针着光核](./rage9_rdna2_decompilation_atlas_vol3.md#L4208-L5351)（`L4208–L5351`，1,144 行）
+- **Part XIII** · [方向 13：零 LDS 单波 DFTL 毛发动力学、DQ-PTS 子丝插值与面部 HSS/皱纹闭环](./rage9_rdna2_decompilation_atlas_vol3.md#L5352-L6171)（`L5352–L6171`，820 行）
+- **Part XIV** · [方向 14：2-Layer RGB655 OIT、DOFAware 景深、镜头光晕与 GPU FP16 深度学习计算图](./rage9_rdna2_decompilation_atlas_vol3.md#L6172-L7988)（`L6172–L7988`，1,817 行）
+- **Part XV** · [方向 15：5 重眼球照膜逆反射/磨砂透射/清漆各向异性 PBR 与原生 Mesh Shader (MS/MSNC)](./rage9_rdna2_decompilation_atlas_vol3.md#L7989-L8926)（`L7989–L8926`，938 行）
+- **Part XVI** · [方向 16：主机侧暗物质全栈闭环（EXE 10 核 / FSR4_Int8 FSPX / D3D12X / BCPack / BVH4）](./rage9_rdna2_decompilation_atlas_vol3.md#L8927-L9696)（`L8927–L9696`，770 行）
 
 ---
 # Part IX · 方向 9：体积云多散射缓存、2×2 密度阴影图与分级局域光体积步进
@@ -129,6 +129,8 @@
 ---
 
 ### 9.1 全局管线拓扑与公共底层机制
+
+![图 19 · 体积云物理散射 LUT 与聚光灯双区间体积步进](./figures/fig19_clouds_mie_glory_and_dsm.svg)
 
 #### 9.1.1 七大计算核总览
 
@@ -972,6 +974,8 @@ void CS_GatherRaymarchedLocalLightsClassified0(uint2 gtid : SV_GroupThreadID, ui
 ---
 
 ### 1. ShallowWaterSim 动态浅水方程物理仿真管线（Shaders 1–5）
+
+![图 20 · 浅水 HLL 黎曼求解器与海洋 Hex-Tiling 消平铺](./figures/fig20_shallow_water_hll_and_hex_tiling.svg)
 
 `ShallowWaterSim` 维护一张 4 通道 2D 仿真状态纹理（UAV `reg=12` / SRV `reg=81`，格式为 `float4`）：
 - `.x`（`R`）：水深 $h \ge 0$
@@ -1986,6 +1990,8 @@ for (uint ix = 0; ix < subCountX; ++ix) {
 
 ### 5. 微几何水块位移求值与 2.5D 水面图元 Compute 生成器（Shader 11）
 
+![图 9 · 44 B Compute 水面三棱柱与半沉水面遮罩闭环](./figures/fig09_water_44b_prism_and_underwater_mask.svg)
+
 #### 5.1 `water_micro_geom_renderer:CS_SurfacePrimitivesOptimized_12e6e205_Wrapped`（5,981 insns + 28B cpool，Wave32）
 
 这是整个水体目录中最核心、最庞大的 Compute Shader（32,500B 机器码，47 个资源绑定，3 个 `s_barrier`）。反编译彻底揭开了 Rockstar 用 Compute Shader 驱动微几何水体的秘密：
@@ -2312,6 +2318,8 @@ void EmitWaterSurfacePrimitive(float3 A, float3 B, float3 C, float baseZ) {
 ## Part I：多级联 3D 风场与载具/直升机气动尾流（`WindNew`，着色器 1~4）
 
 ### 1. 系统架构与精确 GPU 数据结构还原
+
+![图 10 · 开放世界两大 GPU 物理仿真：气动风场与蒙皮流动液体](./figures/fig10_wind_aerowakes_and_liquid_trail.svg)
 
 RAGE 9 的 `WindNew` 系统采用**相机跟随式多级联 3D 欧拉网格（Clipmap / Cascaded 3D Eulerian Grid）**，父级联覆盖宏大开放世界风场与地形绕流，子级联以 **1:4 空间分辨率比例**（每父体素对应子级联 4×4×4 = 64 个精细体素）提供高密度局部涡流、建筑遮挡与载具/直升机尾流交互。四条核心计算管线闭环如下：
 
@@ -2957,6 +2965,8 @@ void CS_ApplyAeroWakesToWindField(uint3 gid : SV_GroupID, uint3 tid : SV_GroupTh
 ## Part II：地表持久轨迹金字塔（`trailmapCompute`，着色器 5）
 
 ### 6. 着色器 5：`trailmapCompute:CS_TrailMapBlitBlurCombineFade_indirect`（458 insns，100% 逐条还原）
+
+![图 21 · 非对称火焰灼烧椭球与 9-Tap 硬件双线性轨迹模糊](./figures/fig21_fire_charring_and_trailmap_blur.svg)
 
 - **文件**：`trailmapCompute_CS_TrailMapBlitBlurCombineFade_indirect_fc1ccaca_Wrapped.asm`
 - **线程组**：`[numthreads(8, 8, 1)]`（Wave64，间接派发，仅刷新包含活跃车辙/足迹的脏 Tile）
@@ -5019,6 +5029,8 @@ pageIdx = WaveReadLaneFirst(pageIdx);
 
 ### 7. Shader #7：78 KB 水面反射第二阶段时域解析巨核剖析（CFG 指数爆炸实证 + 真实核心还原）
 
+![图 12 · 编译器 85× 克隆奇观与 TAA2 视觉感知抗鬼影机制](./figures/fig12_shadows_water_clone_and_taa2.svg)
+
 - **文件**：`sr_denoising_CS_TemporalResolve2_Water_357e0818_Wrapped.asm`
 - **规格**：Wave64 | **16,774 条指令** | **78,276 B (`0x0000..0x131bc`)** | **64 B 常量池** | 8 个回边循环 | 17 项资源 | **93.1% 16-insn 重复率**
 
@@ -5128,6 +5140,8 @@ for (int i = 0; i < 4; ++i) {
 ---
 
 ### 8. Shader #8：95.6 KB 世界空间 GI 探针主射线着光巨兽核（全量解剖）
+
+![图 16 · 内联光追分桶管线与 6 字节紧凑 Surfel 位布局](./figures/fig16_rt_vbuffer_binning_and_6b_surfel.svg)
 
 - **文件**：`indirect_light_probes_CS_Primary_Shade_e186f854_Wrapped.asm`
 - **规格**：Wave32 | **17,365 条指令** | **95,384 B (`0x00000..0x17494`)** | **32 B 常量池** | **40 个回边循环** | **75 项资源** | **46.7% 16-insn 重复率**
@@ -5468,6 +5482,8 @@ struct ColliderDesc {           // 80 bytes
 ---
 
 ### 三、SMH 毛发物理约束求解器 4 核逐条反编译
+
+![图 22 · 单波发丝 DFTL 求解器与面部零邻接表法线 / 皱纹机制](./figures/fig22_smh_wave32_dftl_and_facial_wrinkle.svg)
 
 #### 3.1 `smh_sim_0:CS_WavePerSplineConstraint_32`（284 insns，Wave32，零 LDS 跨 Lane 求解）
 
@@ -6181,6 +6197,8 @@ OutUAV.Store(stream2Base + vertIdx * stream2Stride, packedTBN);
 ---
 
 ### 模块一：`alphaResolve` — 顺序无关半透明 OIT 与折射粗糙度预滤波/降噪管线
+
+![图 23 · 2-Layer RGB655 彩色透射 OIT 与 49-Tap 变形散景核](./figures/fig23_oit_rgb655_and_dof_bokeh_rings.svg)
 
 #### 1.1 `alphaResolve:CS_AlphaOitResolve_40c4baa3_Wrapped`
 
@@ -7569,6 +7587,8 @@ void CS_GenerateNonPowerOfTwoAlongXMips(uint3 gid : SV_GroupID, uint3 tid : SV_G
 
 ### 模块五：`compute_graph_ops` — RAGE 9 内置 GPU 深度学习张量计算图引擎
 
+![图 11 · RAGE 9 双轨 GPU 深度学习架构：面部张量引擎与 FSR4_Int8](./figures/fig11_ml_compute_graph_and_fsr4_int8.svg)
+
 这 5 个着色器完整揭示了 RAGE 9 (GTA VI) 内置的 **原生 GPU 神经网络推理与张量计算图执行引擎（Compute Graph Engine）** 的底层张量内存布局、算子协议与 RDNA2 FP16/U8 硬件优化。
 
 #### RAGE 9 通用张量内存池与描述符约定（Unified Tensor Arena Protocol）
@@ -7992,6 +8012,8 @@ void CS_MatMulOperation(uint3 gid : SV_GroupID, uint3 tid : SV_GroupThreadID)
 ---
 
 ### 15.1 标准原生 Mesh Shader：`MS_VS_PedTransformFire_8aeae56d_Wrapped`（593 insns）
+
+![图 2 · 零 Amplification Shader 几何管线与 16 B Meshlet 布局](./figures/fig02_meshlet_cull_and_16b_packing.svg)
 
 #### 15.1.1 元信息、Root Signature 槽位与 `MS_` 间接剔除派发契约
 
@@ -8488,6 +8510,8 @@ void MSNC_VS_MirrorReflectionPedTransformSkinD(
 ---
 
 ### 15.4 眼球五重微光学与视网膜照膜逆反射内核：`TL_PS_NoDir_PBR_MATERIAL_EYE_RETROREFLECTION`（5,277 insns）
+
+![图 8 · 四大微光学 PBR 物理光路对比图](./figures/fig08_micro_optics_pbr_4models.svg)
 
 #### 15.4.1 独占资源映射表（+12 项全解）
 
@@ -9136,6 +9160,8 @@ float4 PS_ExeFlatClear_RGBA(VSOut i) : SV_Target0 { return i.color.xyzw; }
 
 ### 3. FidelityFX 4.1.1 FSPX (`FSR4_Int8`) 神经超分架构与 `v_dot4_i32_i8` 硬件语义
 
+![图 11 · RAGE 9 双轨 GPU 深度学习架构：面部张量引擎与 FSR4_Int8](./figures/fig11_ml_compute_graph_and_fsr4_int8.svg)
+
 `amd_fidelityfx_upscaler_xbox.dll`（SHA-256 `faff02f2...a75fa`，Provider `FSR4_Int8`）内嵌 **29 枚**未压缩原生 RDNA2 计算着色器，使用 AMD 主机专属 **`ACCC`/`FSPX`** 格式，核心神经网络推理完全构建在 RDNA2 **INT8 4-way 点积指令（DP4A）**之上。
 
 #### 3.1 `FSPX` 二进制容器格式与 Kind 0/1/6/7 位级结构体
@@ -9261,6 +9287,8 @@ inline int32_t RDNA2_v_dot4_i32_i8(uint32_t a, uint32_t b, int32_t c,
 ---
 
 ### 4. Xbox Series X/S D3D12X (`d3d12_xs`) Console ABI 与帧提交底层管线
+
+![图 24 · Xbox 主机硬件 BCPack 纹理流送与 D3D12X 无 Fence 同步](./figures/fig24_console_bcpk_rans_and_d3d12x_sync.svg)
 
 Xbox Series 的 `d3d12_xs.dll` 虽在概念上继承 PC D3D12，但在 **ABI 调用约定、统一内存直通、内联命令录制、无锁 GPU 内存写/等、以及原生管线反序列化** 上与 PC 存在根本分歧。以下依据零售包实测（`Package`）与跨标题验证（`Sibling`）整理核心差异。
 

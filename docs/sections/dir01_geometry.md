@@ -6,6 +6,8 @@
 
 ## 0. 管线全景架构与跨着色器共享数据契约
 
+![图 2 · 零 Amplification Shader 几何管线与 16 B Meshlet 布局](../figures/fig02_meshlet_cull_and_16b_packing.svg)
+
 这 5 个着色器首尾相接，完整呈现了 RAGE 9 基于 **Reversed-Z（近平面 = 1.0，远平面 = 0.0）** 的 GPU-Driven 几何前端与 **MSTS（Mesh Shader Tessellation System）两段式软件曲面细分框架**：
 
 ```text
@@ -89,6 +91,8 @@
 ---
 
 ## 1. `depth_pyramid:CS_InitDepthPyramid2x2_e4231698_Wrapped`
+
+![图 13 · 零 LDS 四级 Hi-Z 规约与 MSTS 曲面细分原理](../figures/fig13_hiz_swizzle_and_msts_pntri.svg)
 
 ### 1.1 元信息与 Root Signature / Resource 槽位映射
 

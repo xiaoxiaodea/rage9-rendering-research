@@ -25,6 +25,8 @@
 
 ## 1. 系统架构与核心 GPU 堆元数据结构体
 
+![图 7 · GPU 无锁堆整理器 DefragHeap 与双端队列贴花调度](../figures/fig07_defrag_heap_and_dual_ended_decal.svg)
+
 该子系统隶属 `vfx_triangleClip`（GPU 裁剪三角形网格/动态贴花几何体池），管理一块由 GPU 直接动态分配、释放与在线紧缩的原始字节堆（`uav u6`）。通过对全部 5 个着色器的交叉验证，其底层内存模型为 **Knuth 双向边界标记堆（Boundary-Tag Heap）+ 7-bit ABA 版本号 + 间接句柄表 + 分区最小脏偏移桶**。
 
 ### 1.1 常量缓冲区与 7 个全局 UAV 绑定全表

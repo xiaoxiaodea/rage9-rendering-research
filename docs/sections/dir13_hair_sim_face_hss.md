@@ -132,6 +132,8 @@ struct ColliderDesc {           // 80 bytes
 
 ## 三、SMH 毛发物理约束求解器 4 核逐条反编译
 
+![图 22 · 单波发丝 DFTL 求解器与面部零邻接表法线 / 皱纹机制](../figures/fig22_smh_wave32_dftl_and_facial_wrinkle.svg)
+
 ### 3.1 `smh_sim_0:CS_WavePerSplineConstraint_32`（284 insns，Wave32，零 LDS 跨 Lane 求解）
 
 这是本方向最具架构亮点的核心着色器。**重要事实核验**：逐条检查全部 284 条指令后确认，该核**完全未使用任何 LDS (`ds_*`) 或 `ds_bpermute_b32`**，而是利用 RDNA2 **Wave32 单波 32 通道对齐单根引导丝（`numVertsPerSpline <= 32`）**的特性，将整根发丝的全部顶点常驻于 32 个 Lane 的 VGPR 中，通过 **`v_readlane_b32`** 将当前步 `k` 和下一步 `k+1` 的顶点状态以 1 周期开销广播至 SGPR，全波无分支同步执行 **Dynamic Follow-The-Leader (DFTL，Müller et al. 2012) + 双向子段拉伸张力回传**，仅用 **`v_cndmask_b32`** 写回 Lane `k` 与父 Lane `k-1` 的 VGPR，最终合并为一次 32-wide 连续内存写回。

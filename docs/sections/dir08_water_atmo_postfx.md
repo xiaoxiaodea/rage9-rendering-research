@@ -375,6 +375,8 @@ void CS_HighDetailDeltas_UnpackPatchCubics(
 
 ## 二、water_underwater_mask：半沉水面近平面与 Tile 分类管线
 
+![图 9 · 44 B Compute 水面三棱柱与半沉水面遮罩闭环](../figures/fig09_water_44b_prism_and_underwater_mask.svg)
+
 为了在镜头**半沉于水面（Half-Submerged Camera）**时精确切分屏幕像素的水上与水下渲染状态（避免近平面裁切撕裂与水下雾/焦散错误），RAGE 9 将水体表面离散为一组 **44 字节紧凑三维水体三棱柱（Water Surface Prisms）**，先在 16x16 Tile 粒度分类为 **Bucket #0（纯水上）**、**Bucket #1（纯水下）** 和 **Bucket #2（跨界半沉）**，再仅对跨界半沉 Tile 逐像素求解近平面交集。
 
 ### 公共数据结构：44-Byte `WaterPrism`（`srv reg=88, stride=44`）
@@ -1110,6 +1112,8 @@ void CS_ComputeLuminanceBilateralGrid(
 ---
 
 ## 六、TAA2：实体遮罩与 CIELAB 视觉感知抗闪烁时域解析
+
+![图 12 · 编译器 85× 克隆奇观与 TAA2 视觉感知抗鬼影机制](../figures/fig12_shadows_water_clone_and_taa2.svg)
 
 ### 6.1 `TAA2:CS_TAA2_Resolve_dcad0c81_Wrapped`
 
